@@ -16,12 +16,14 @@ Don't start a phase until the previous exit check passes. Commit after each one.
 The live probe passed on 13 Dec 2026 with CoinGecko Analyst. BONK, WIF, JUP and POPCAT returned all three for the tip time `2026-12-12T12:00:00Z`. WIF, JUP and POPCAT used approximate hourly opens. Bankpocalypse (`8GrRyC5QV3m1FaZjxsWQW8yb3Ftore8fSCubo8xReLJF`) returned metadata and a minute candle for `2026-12-13T12:15:30Z` from before the [reported liquidity withdrawal](https://rugpullradar.online/rug/solana/8GrRyC5QV3m1FaZjxsWQW8yb3Ftore8fSCubo8xReLJF). Jupiter returned HTTP 400 with “Failed to get quotes” for that position. Registration is confirmed. Submissions close 15 Dec at 23:59 UTC.
 
 ## Phase 1: Skeleton (13 Dec, 8:00–10:00 PM)
-- [ ] `npx solana-mobile@latest create` with an Expo template
+- [x] `npx solana-mobile@latest create` with an Expo template
 - [ ] Development build runs on a device or emulator
 - [ ] Install Fake Wallet; connect and sign a test message
 - [ ] Public GitHub repo, `.gitignore`, `.env.example`
 
 **Exit:** connect and sign both work.
+
+The Expo scaffold in `tiptrail/` passed strict TypeScript checking, Android bundle export and Android prebuild. The Gradle build is pending a local JDK. Fake Wallet verification requires a connected Android device or emulator.
 
 ## Phase 2: Proxy (13 Dec, 10:00 PM – midnight)
 - [ ] Routes `/token`, `/ohlcv`, `/quote`
