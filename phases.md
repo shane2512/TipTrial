@@ -19,11 +19,11 @@ The live probe passed on 13 Dec 2026 with CoinGecko Analyst. BONK, WIF, JUP and 
 - [x] `npx solana-mobile@latest create` with an Expo template
 - [x] Development build runs on a device or emulator
 - [x] Install Fake Wallet; connect and sign a test message
-- [ ] Public GitHub repo, `.gitignore`, `.env.example`
+- [x] Public GitHub repo, `.gitignore`, `.env.example`
 
 **Exit:** connect and sign both work.
 
-The Expo scaffold in `tiptrail/` passed strict TypeScript checking, Android bundle export and Android prebuild. The x86-64 development APK launched on a Pixel 6 emulator running Android 34. The manual Fake Wallet test connected and showed “Message signed” after approval. The Windows build used a workspace-local JDK 17 and Ninja 1.13.2 to handle generated paths over 260 characters. Public GitHub publication is pending.
+The Expo scaffold in `tiptrail/` passed strict TypeScript checking, Android bundle export and Android prebuild. The x86-64 development APK launched on a Pixel 6 emulator running Android 34. The manual Fake Wallet test connected and showed “Message signed” after approval. The Windows build used a workspace-local JDK 17 and Ninja 1.13.2 to handle generated paths over 260 characters. Source is published in the [public GitHub repository](https://github.com/shane2512/TipTrial).
 
 ## Phase 2: Proxy (13 Dec, 10:00 PM – midnight)
 - [x] Routes `/token`, `/ohlcv`, `/quote`
