@@ -28,11 +28,11 @@ The Expo scaffold in `tiptrail/` passed strict TypeScript checking, Android bund
 ## Phase 2: Proxy (13 Dec, 10:00 PM – midnight)
 - [x] Routes `/token`, `/ohlcv`, `/quote`
 - [x] Input validation, caching, rate limit
-- [ ] Deploy and check from the phone
+- [x] Deploy and check from Android
 
 **Exit:** the app gets live data and contains no keys.
 
-The native Android app received live token metadata, a historical candle and a sell quote through the local proxy on the Android 34 emulator. The hosted deployment is pending production credentials.
+The native Android app received live token metadata, a historical candle and a sell quote through the local proxy and the [hosted Vercel proxy](https://tiptrail-data-proxy.vercel.app) on the Android 34 emulator. The Android bundle was checked for both API keys. The app's local environment contains the public proxy URL.
 
 ## Phase 3: Capture a tip (14 Dec, morning)
 - [ ] Paste field and address extraction (base58, 32 bytes)
