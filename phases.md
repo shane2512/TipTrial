@@ -63,11 +63,15 @@ Checked BONK and WIF on the Android 34 emulator against GeckoTerminal candles an
 On the Android 34 development build, a live WIF tip stayed unsigned after a Fake Wallet decline and survived an app force-stop. Signing again from History verified the signature on the same saved record. The signed record survived a cold emulator restart, and its signature could be copied before deleting the test record. Opening the detail requested a fresh Jupiter quote. TypeScript, lint, formatting, six tests, Android prebuild and Android bundle export passed. The release APK and additional chat-app checks are deferred.
 
 ## Phase 6: Scorecard and follow-up (15 Dec, until noon)
-- [ ] Sender scorecard with the 5-tip minimum
-- [ ] 24h local notification: "Your 24h result is ready"
-- [ ] Fix share intent if still open
+- [x] Sender scorecard with the 5-tip minimum
+- [x] 24h local notification: "Your 24h result is ready"
+- [x] Fix share intent if still open
 
 **Exit:** if it's noon and either is unfinished, hide it.
+
+The Android 34 development build showed the empty scorecard, withheld scores at one tip, and showed a −0.68% median at five live WIF tips. It reported three sellable routes out of three checked and two unavailable quote checks. Pending 24h returns were excluded. The SMS share check passed in Phase 3, and additional chat apps remain deferred. Strict TypeScript, lint, formatting, all ten tests, Android prebuild, bundle export, and the x86-64 debug APK build passed.
+
+Android granted notification permission on the first eligible save and queued a local alarm for 24 hours after the tip time. With TipTrail in the background, a reminder due at 23:14 was visible in the Android notification tray by 23:16:02. The test used a backdated WIF tip and automatic emulator time. Android uses best-effort timing for this reminder.
 
 ## Phase 7: Harden and build (15 Dec, noon–4:00 PM)
 - [ ] Signed release APK
