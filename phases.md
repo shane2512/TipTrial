@@ -74,13 +74,15 @@ The Android 34 development build showed the empty scorecard, withheld scores at 
 Android granted notification permission on the first eligible save and queued a local alarm for 24 hours after the tip time. With TipTrail in the background, a reminder due at 23:14 was visible in the Android notification tray by 23:16:02. The test used a backdated WIF tip and automatic emulator time. Android uses best-effort timing for this reminder.
 
 ## Phase 7: Harden and build (15 Dec, noon–4:00 PM)
-- [ ] Signed release APK
-- [ ] Fresh install: full flow with Fake Wallet, twice
-- [ ] Test offline, wrong input and rejected signature
-- [ ] Search the repo and APK for keys
-- [ ] Publish the APK as a GitHub release
+- [x] Signed release APK
+- [x] Fresh install: full flow with Fake Wallet, twice
+- [x] Test offline, wrong input and rejected signature
+- [x] Search the repo and APK for keys
+- [x] Publish the APK as a GitHub release
 
 **Exit:** someone else can install and use it without your help. Feature freeze.
+
+Built and verified the signed Android release APK for ARM64 and x86-64. Two clean installs on the Android 34 x86-64 emulator completed live WIF tip results and Fake Wallet signing; the second install also confirmed that declining leaves the record unsigned and that signing later works. Wrong input displayed validation, offline lookup displayed its failure state, and retry recovered to live token data. The configured CoinGecko and Jupiter keys were absent from tracked source, Git history, and all APK entries. Published [TipTrail v0.1.0](https://github.com/shane2512/TipTrial/releases/tag/v0.1.0); GitHub's asset digest matched the local APK SHA-256 `15c82bc37a4bf2e5a817d26f7379848f68f0d0a64f42c4f73ee42b1c1e25ea78`, and an anonymous download returned HTTP 200 with the expected size. The installed release flow was tested in the emulator; a physical ARM64 phone and additional chat apps were not tested.
 
 ## Phase 8: Submit (15 Dec, 4:00–8:00 PM)
 - [ ] README: setup, "How CoinGecko API is used", "How Solana Mobile is used", 2–4 screenshots
