@@ -1,0 +1,205 @@
+import { DateTimePickerAndroid } from '@react-native-community/datetimepicker'
+import { useQuery } from '@tanstack/react-query'
+import { setStringAsync } from 'expo-clipboard'
+import { useLocalSearchParams, useRouter } from 'expo-router'
+import { Button } from 'heroui-native/button'
+import { useState } from 'react'
+import { ActivityIndicator, Linking, Text, TextInput, View } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import { getToken, MarketDataError } from '@/features/market-data/market-data'
+import { ShellUiPageHeader } from '@/features/shell/ui/shell-ui-page-header'
+import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
+import { extractAddresses } from '@/features/tips/extract-addresses'
+import { TipAddressField } from '@/features/tips/tip-address-field'
+
+const sizes = [50, 500, 5000] as const
+
+export default function ConfirmTip() {
+  const { mints, received } = useLocalSearchParams<{ mints?: string; received?: string }>()
+  const router = useRouter()
+  const list = typeof mints === 'string' ? extractAddresses(mints) : []
+
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#000' }}>
+      <ShellUiPage>
+        <Button variant="secondary" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}>
+          Back
+        </Button>
+        <ShellUiPageHeader title="Confirm tip" />
+        <TipForm key={`${mints ?? ''}/${received ?? ''}`} addresses={list} />
+      </ShellUiPage>
+    </SafeAreaView>
+  )
+}
+
+function TipForm({ addresses }: { addresses: string[] }) {
+  const [candidates, setCandidates] = useState(addresses)
+  const [mint, setMint] = useState(addresses.length === 1 ? addresses[0] : '')
+  const [nickname, setNickname] = useState('')
+  const [tipTime, setTipTime] = useState(() => new Date())
+  const [sizeUsd, setSizeUsd] = useState<(typeof sizes)[number]>(50)
+  const [confirmed, setConfirmed] = useState(false)
+  const [notice, setNotice] = useState('')
+  const token = useQuery({
+    queryKey: ['token', mint],
+    queryFn: ({ signal }) => getToken(mint, signal),
+    enabled: !!mint,
+    retry: false,
+  })
+
+  function changeTime(mode: 'date' | 'time') {
+    DateTimePickerAndroid.open({
+      value: tipTime,
+      mode,
+      maximumDate: mode === 'date' ? new Date() : undefined,
+      onValueChange: (_event, selected) => {
+        if (selected.getTime() > Date.now()) {
+          setNotice('Choose a tip time in the past.')
+          return
+        }
+        setNotice('')
+        setTipTime(selected)
+      },
+    })
+  }
+
+  function enterAddresses(next: string[]) {
+    setCandidates(next)
+    setMint(next.length === 1 ? next[0] : '')
+  }
+
+  if (!mint) {
+    return candidates.length ? (
+      <View className="gap-3">
+        <Text className="text-white">Choose the token address.</Text>
+        {candidates.map((address) => (
+          <Button key={address} variant="secondary" onPress={() => setMint(address)}>
+            {address}
+          </Button>
+        ))}
+      </View>
+    ) : (
+      <TipAddressField onFound={enterAddresses} showPrompt />
+    )
+  }
+
+  if (token.isPending) {
+    return (
+      <View className="gap-2">
+        <ActivityIndicator />
+        <Text className="text-center text-white">Looking up token…</Text>
+      </View>
+    )
+  }
+
+  if (token.isError) {
+    const code = token.error instanceof MarketDataError ? token.error.code : ''
+    const message =
+      code === 'pool_address'
+        ? 'This looks like a pool address. Paste the token address.'
+        : code === 'token_not_found'
+          ? 'Token not found.'
+          : code === 'rate_limited'
+            ? 'Too many requests. Try again shortly.'
+            : 'Couldn’t look up this token.'
+    return (
+      <View className="gap-3">
+        <Text accessibilityLiveRegion="polite" className="text-white">
+          {message}
+        </Text>
+        {code !== 'pool_address' && code !== 'token_not_found' ? (
+          <Button onPress={() => void token.refetch()}>Retry</Button>
+        ) : null}
+        {candidates.length > 1 ? (
+          <Button variant="secondary" onPress={() => setMint('')}>
+            Choose another address
+          </Button>
+        ) : null}
+        <TipAddressField onFound={enterAddresses} />
+      </View>
+    )
+  }
+
+  return (
+    <View className="gap-4">
+      <View className="gap-2">
+        <Text className="text-sm text-neutral-400">Token found</Text>
+        <Text className="text-xl font-semibold text-white">
+          {token.data.name} ({token.data.symbol})
+        </Text>
+        <Text selectable className="text-neutral-300">
+          {token.data.address}
+        </Text>
+        <Button
+          variant="secondary"
+          onPress={() => void setStringAsync(token.data.address).catch(() => setNotice('Couldn’t copy the address.'))}
+        >
+          Copy address
+        </Button>
+        <Text
+          accessibilityRole="link"
+          className="text-sm text-neutral-300 underline"
+          onPress={() =>
+            void Linking.openURL('https://www.coingecko.com/en/api').catch(() => setNotice('Couldn’t open CoinGecko.'))
+          }
+        >
+          Data powered by CoinGecko API
+        </Text>
+      </View>
+      {confirmed ? (
+        <View className="gap-3">
+          <Text accessibilityLiveRegion="polite" className="text-white">
+            Tip confirmed
+          </Text>
+          <Text className="text-neutral-300">
+            {nickname.trim() || 'No nickname'} · {tipTime.toLocaleString()} · ${sizeUsd.toLocaleString('en-US')}
+          </Text>
+          <Button variant="secondary" onPress={() => setConfirmed(false)}>
+            Edit tip
+          </Button>
+        </View>
+      ) : (
+        <>
+          <Text className="text-white">From</Text>
+          <TextInput
+            accessibilityLabel="Sender nickname"
+            value={nickname}
+            onChangeText={setNickname}
+            placeholder="Nickname"
+            placeholderTextColor="#a3a3a3"
+            maxLength={80}
+            className="min-h-14 rounded-xl border border-neutral-700 px-4 text-white"
+          />
+          <Text className="text-white">Received {tipTime.toLocaleString()}</Text>
+          <View className="flex-row flex-wrap gap-2">
+            <Button variant="secondary" onPress={() => changeTime('date')}>
+              Change date
+            </Button>
+            <Button variant="secondary" onPress={() => changeTime('time')}>
+              Change time
+            </Button>
+          </View>
+          <Text className="text-white">Size</Text>
+          <View className="flex-row flex-wrap gap-2">
+            {sizes.map((size) => (
+              <Button
+                key={size}
+                accessibilityState={{ selected: size === sizeUsd }}
+                variant={size === sizeUsd ? 'primary' : 'secondary'}
+                onPress={() => setSizeUsd(size)}
+              >
+                ${size.toLocaleString('en-US')}
+              </Button>
+            ))}
+          </View>
+          <Button onPress={() => setConfirmed(true)}>Confirm tip</Button>
+        </>
+      )}
+      {notice ? (
+        <Text accessibilityLiveRegion="polite" className="text-neutral-300">
+          {notice}
+        </Text>
+      ) : null}
+    </View>
+  )
+}

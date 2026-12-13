@@ -35,11 +35,13 @@ The Expo scaffold in `tiptrail/` passed strict TypeScript checking, Android bund
 The native Android app received live token metadata, a historical candle and a sell quote through the local proxy and the [hosted Vercel proxy](https://tiptrail-data-proxy.vercel.app) on the Android 34 emulator. The Android bundle was checked for both API keys. The app's local environment contains the public proxy URL.
 
 ## Phase 3: Capture a tip (14 Dec, morning)
-- [ ] Paste field and address extraction (base58, 32 bytes)
-- [ ] Confirm screen with nickname, time and size
-- [ ] Android share target (`expo-share-intent` or equivalent)
+- [x] Paste field and address extraction (base58, 32 bytes)
+- [x] Confirm screen with nickname, time and size
+- [x] Android share target (`expo-share-intent` or equivalent)
 
 **Exit:** sharing from a chat app opens the confirm screen. If sharing isn't working by noon, move on with paste and return in Phase 6.
+
+On the Android 34 emulator, sharing a simulated SMS from Android Messages opened TipTrail and displayed live BONK metadata. The native build also passed paste, multiple-address selection, missing-address and pool-address checks, and a $5,000 draft confirmation. The draft stays on the confirmation screen until the results phase is implemented.
 
 ## Phase 4: Results (14 Dec, afternoon)
 - [ ] Tip price, peak and 24h return functions, with unit tests

@@ -1,0 +1,48 @@
+import { Button } from 'heroui-native/button'
+import { useState } from 'react'
+import { Text, TextInput, View } from 'react-native'
+import { extractAddresses } from './extract-addresses'
+
+export function TipAddressField({
+  onFound,
+  showPrompt = false,
+}: {
+  onFound: (mints: string[]) => void
+  showPrompt?: boolean
+}) {
+  const [text, setText] = useState('')
+  const [missing, setMissing] = useState(showPrompt)
+
+  function submit() {
+    const addresses = extractAddresses(text)
+    if (addresses.length) {
+      setText('')
+      onFound(addresses)
+    }
+    setMissing(!addresses.length)
+  }
+
+  return (
+    <View className="gap-3">
+      <TextInput
+        accessibilityLabel="Token address or tip text"
+        autoCapitalize="none"
+        autoCorrect={false}
+        autoComplete="off"
+        className="min-h-14 rounded-xl border border-neutral-700 px-4 py-3 text-base text-white"
+        onChangeText={setText}
+        onSubmitEditing={submit}
+        placeholder="Paste a token address"
+        placeholderTextColor="#a3a3a3"
+        returnKeyType="go"
+        value={text}
+      />
+      {missing ? (
+        <Text accessibilityLiveRegion="polite" className="text-neutral-300">
+          Paste the token address.
+        </Text>
+      ) : null}
+      <Button onPress={submit}>Find token</Button>
+    </View>
+  )
+}
