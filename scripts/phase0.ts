@@ -1,18 +1,10 @@
 import process from 'node:process';
+import { isAddress } from '../proxy/solana-address.ts';
+export { isAddress } from '../proxy/solana-address.ts';
 
-const base58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 const usdc = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
 const maxRaw = (1n << 64n) - 1n;
 const sizeUsd = 50n;
-
-export function isAddress(value: string): boolean {
-  if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(value)) return false;
-  let decoded = 0n;
-  for (const char of value) decoded = decoded * 58n + BigInt(base58.indexOf(char));
-  const leadingZeros = value.match(/^1*/)?.[0].length ?? 0;
-  const bytes = decoded === 0n ? 0 : Math.ceil(decoded.toString(16).length / 2);
-  return leadingZeros + bytes === 32;
-}
 
 export function candleOpen(candles: number[][], timestamp: number, seconds: number) {
   const start = Math.floor(timestamp / seconds) * seconds;

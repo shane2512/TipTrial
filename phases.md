@@ -26,11 +26,13 @@ The live probe passed on 13 Dec 2026 with CoinGecko Analyst. BONK, WIF, JUP and 
 The Expo scaffold in `tiptrail/` passed strict TypeScript checking, Android bundle export and Android prebuild. The x86-64 development APK launched on a Pixel 6 emulator running Android 34. The manual Fake Wallet test connected and showed “Message signed” after approval. The Windows build used a workspace-local JDK 17 and Ninja 1.13.2 to handle generated paths over 260 characters. Public GitHub publication is pending.
 
 ## Phase 2: Proxy (13 Dec, 10:00 PM – midnight)
-- [ ] Routes `/token`, `/ohlcv`, `/quote`
-- [ ] Input validation, caching, rate limit
+- [x] Routes `/token`, `/ohlcv`, `/quote`
+- [x] Input validation, caching, rate limit
 - [ ] Deploy and check from the phone
 
 **Exit:** the app gets live data and contains no keys.
+
+The native Android app received live token metadata, a historical candle and a sell quote through the local proxy on the Android 34 emulator. The hosted deployment is pending production credentials.
 
 ## Phase 3: Capture a tip (14 Dec, morning)
 - [ ] Paste field and address extraction (base58, 32 bytes)

@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "rewrites": [
+    { "source": "/token/:mint", "destination": "/api/proxy?__route=/token/:mint" },
+    { "source": "/ohlcv/:pool", "destination": "/api/proxy?__route=/ohlcv/:pool" },
+    { "source": "/quote", "destination": "/api/proxy?__route=/quote" }
+  ]
+}
