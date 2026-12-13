@@ -172,10 +172,14 @@ async function main() {
       const response = await get(`https://api.jup.ag/swap/v2/order?${query}`, { 'x-api-key': jupKey }, 'Jupiter');
       if (!response.ok && response.status !== 400) throw httpError('Jupiter', response.status);
       const quote = await json<QuoteResponse>(response, 'Jupiter');
+      const message = quote?.error ?? quote?.errorMessage;
       const noRoute = /no[ _-]+(?:sell[ _-]+)?routes?(?:[ _-]+(?:found|available)|$)|could[ _-]+not[ _-]+find[ _-]+(?:any[ _-]+)?route|token[ _-]+not[ _-]+tradable/i;
-      if (noRoute.test(String(quote?.error ?? quote?.errorMessage ?? ''))
+      if ((typeof message === 'string' && noRoute.test(message))
         || (response.ok && !quote?.error && !quote?.errorMessage && Array.isArray(quote?.routePlan) && quote.routePlan.length === 0)) {
         throw new Error('No sell route found right now.');
+      }
+      if (response.status === 400 && message === 'Failed to get quotes') {
+        throw new Error('Jupiter HTTP 400 (Failed to get quotes).');
       }
       if (!response.ok) throw httpError('Jupiter', response.status);
       if (quote?.error || quote?.errorMessage || quote?.inputMint !== mint || quote?.outputMint !== usdc

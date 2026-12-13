@@ -7,11 +7,13 @@ Don't start a phase until the previous exit check passes. Commit after each one.
 
 ## Phase 0: Prove the data (13 Dec, 6:30–8:00 PM)
 - [ ] Confirm the deadline and that you are registered
-- [ ] Get a CoinGecko key (Analyst if you have it, else Demo) and a Jupiter key
-- [ ] Test 5 real tokens, including 1 dead one: token info, candles at a past time, sell quote
-- [ ] Note which fail and why
+- [x] Get a CoinGecko key (Analyst if you have it, else Demo) and a Jupiter key
+- [x] Test 5 real tokens, including 1 dead one: token info, candles at a past time, sell quote
+- [x] Note which fail and why
 
 **Exit:** at least 3 tokens return all three. If not, stop and rethink.
+
+The live probe passed on 13 Dec 2026 with CoinGecko Analyst. BONK, WIF, JUP and POPCAT returned all three for the tip time `2026-12-12T12:00:00Z`. WIF, JUP and POPCAT used approximate hourly opens. Bankpocalypse (`8GrRyC5QV3m1FaZjxsWQW8yb3Ftore8fSCubo8xReLJF`) returned metadata and a minute candle for `2026-12-13T12:15:30Z` from before the [reported liquidity withdrawal](https://rugpullradar.online/rug/solana/8GrRyC5QV3m1FaZjxsWQW8yb3Ftore8fSCubo8xReLJF). Jupiter returned HTTP 400 with “Failed to get quotes” for that position. Registration confirmation is pending.
 
 ## Phase 1: Skeleton (13 Dec, 8:00–10:00 PM)
 - [ ] `npx solana-mobile@latest create` with an Expo template
