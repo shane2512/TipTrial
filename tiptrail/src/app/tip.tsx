@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
 import { ShellUiPageHeader } from '@/features/shell/ui/shell-ui-page-header'
 import { useTipHistory } from '@/features/tips/tip-history'
+import { cancelTipFollowUp } from '@/features/tips/tip-notifications'
 import { TipResult } from '@/features/tips/tip-result'
 
 export default function TipDetail() {
@@ -18,6 +19,7 @@ export default function TipDetail() {
   const back = () => (router.canGoBack() ? router.back() : router.replace('/'))
 
   function confirmDelete() {
+    if (!tip) return
     Alert.alert('Delete this tip?', 'This removes the saved record from this device.', [
       { text: 'Cancel', style: 'cancel' },
       {
@@ -25,7 +27,8 @@ export default function TipDetail() {
         style: 'destructive',
         onPress: () => {
           try {
-            setTips((rows) => rows?.filter((item) => item.id !== id))
+            setTips((rows) => rows?.filter((item) => item.id !== tip.id))
+            void cancelTipFollowUp(tip.id).catch(() => {})
             back()
           } catch {
             setNotice('Couldn’t delete this tip. Try again.')

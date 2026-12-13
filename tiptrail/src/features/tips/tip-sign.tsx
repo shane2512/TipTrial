@@ -4,6 +4,7 @@ import { Button } from 'heroui-native/button'
 import { useRef, useState } from 'react'
 import { Text, View } from 'react-native'
 import { saveTip, useTipHistory, type SavedTip, type TipDraft } from './tip-history'
+import { scheduleTipFollowUp } from './tip-notifications'
 import { verifiedSignature } from './tip-record'
 
 export function TipSign({ draft, saved }: { draft: TipDraft; saved?: SavedTip }) {
@@ -31,7 +32,10 @@ export function TipSign({ draft, saved }: { draft: TipDraft; saved?: SavedTip })
       } catch {
         setNotice('Saved unsigned. Sign later.')
       }
-      if (!saved) router.replace({ pathname: '/tip', params: { id: record.id } })
+      if (!saved) {
+        await scheduleTipFollowUp(record.id, record.tipTime).catch(() => {})
+        router.replace({ pathname: '/tip', params: { id: record.id } })
+      }
     } catch {
       setNotice('Couldn’t save this tip on this device. Try again.')
     } finally {

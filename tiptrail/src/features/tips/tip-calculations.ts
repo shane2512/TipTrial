@@ -1,4 +1,9 @@
 export const daySeconds = 24 * 60 * 60
+
+export function followUpAt(tipTime: string, now: number) {
+  const target = Date.parse(tipTime) + daySeconds * 1000
+  return Number.isFinite(target) && target > now ? target : undefined
+}
 export const entrySizes = [50, 500, 5000] as const
 export type EntrySize = (typeof entrySizes)[number]
 

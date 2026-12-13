@@ -31,6 +31,7 @@
         }
       ],
       "expo-router",
+      "expo-notifications",
       ["expo-sharing", { "android": { "enabled": true, "singleShareMimeTypes": ["text/plain"] } }],
       [
         "expo-splash-screen",

@@ -41,6 +41,9 @@ export default function Welcome() {
             View history
           </Button>
         ) : null}
+        <Button variant="secondary" onPress={() => router.push('/senders')}>
+          Senders
+        </Button>
       </ShellUiPage>
     </SafeAreaView>
   )
