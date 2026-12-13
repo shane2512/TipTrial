@@ -32,8 +32,7 @@ function isRawAmount(value: unknown): value is string {
 function parseRoute(request: IncomingMessage): Route {
   if (request.method !== 'GET') throw new HttpError(405, 'method_not_allowed');
   const target = request.url ?? '';
-  if (!target.startsWith('/') || target.length > 512 || target.includes('#') || request.headers['transfer-encoding']
-    || (request.headers['content-length'] && request.headers['content-length'] !== '0')) {
+  if (!target.startsWith('/') || target.length > 512 || target.includes('#')) {
     throw new HttpError(400, 'invalid_request');
   }
   const questionMark = target.indexOf('?');
