@@ -1,27 +1,15 @@
 import process from 'node:process';
 import { isAddress } from '../proxy/solana-address.ts';
+import { candleOpen, rawPosition as positionForSize } from '../tiptrail/src/features/tips/tip-calculations.ts';
 export { isAddress } from '../proxy/solana-address.ts';
+export { candleOpen } from '../tiptrail/src/features/tips/tip-calculations.ts';
 
 const usdc = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
 const maxRaw = (1n << 64n) - 1n;
 const sizeUsd = 50n;
 
-export function candleOpen(candles: number[][], timestamp: number, seconds: number) {
-  const start = Math.floor(timestamp / seconds) * seconds;
-  const open = candles.find((candle) => candle[0] === start)?.[1];
-  return typeof open === 'number' && Number.isFinite(open) && open > 0 ? open : undefined;
-}
-
 export function rawPosition(open: number, decimals: number): bigint {
-  const [coefficient, exponent] = open.toExponential().split('e');
-  const digits = coefficient.replace('.', '');
-  const shift = decimals + digits.length - 1 - Number(exponent);
-  const divisor = BigInt(digits);
-  const amount = shift >= 0
-    ? sizeUsd * 10n ** BigInt(shift) / divisor
-    : sizeUsd / (divisor * 10n ** BigInt(-shift));
-  if (amount < 1n || amount > maxRaw) throw new Error('Position is outside the mint raw-unit range.');
-  return amount;
+  return positionForSize(50, open, decimals);
 }
 
 type TokenResponse = { data?: { attributes?: { address?: string; name?: string; symbol?: string; decimals?: number } } };

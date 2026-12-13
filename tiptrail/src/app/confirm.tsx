@@ -11,34 +11,49 @@ import { ShellUiPageHeader } from '@/features/shell/ui/shell-ui-page-header'
 import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
 import { extractAddresses } from '@/features/tips/extract-addresses'
 import { TipAddressField } from '@/features/tips/tip-address-field'
-
-const sizes = [50, 500, 5000] as const
+import { entrySizes, type EntrySize } from '@/features/tips/tip-calculations'
+import { TipResult } from '@/features/tips/tip-result'
 
 export default function ConfirmTip() {
   const { mints, received } = useLocalSearchParams<{ mints?: string; received?: string }>()
+  const addresses = typeof mints === 'string' ? extractAddresses(mints) : []
+  return <ConfirmScreen key={`${mints ?? ''}/${received ?? ''}`} addresses={addresses} />
+}
+
+function ConfirmScreen({ addresses }: { addresses: string[] }) {
   const router = useRouter()
-  const list = typeof mints === 'string' ? extractAddresses(mints) : []
+  const [isResult, setIsResult] = useState(false)
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#000' }}>
       <ShellUiPage>
-        <Button variant="secondary" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}>
-          Back
+        <Button
+          variant="secondary"
+          onPress={() => (isResult ? setIsResult(false) : router.canGoBack() ? router.back() : router.replace('/'))}
+        >
+          {isResult ? 'Edit tip' : 'Back'}
         </Button>
-        <ShellUiPageHeader title="Confirm tip" />
-        <TipForm key={`${mints ?? ''}/${received ?? ''}`} addresses={list} />
+        <ShellUiPageHeader title={isResult ? 'Tip result' : 'Confirm tip'} />
+        <TipForm addresses={addresses} showResult={isResult} onShowResult={() => setIsResult(true)} />
       </ShellUiPage>
     </SafeAreaView>
   )
 }
 
-function TipForm({ addresses }: { addresses: string[] }) {
+function TipForm({
+  addresses,
+  showResult,
+  onShowResult,
+}: {
+  addresses: string[]
+  showResult: boolean
+  onShowResult: () => void
+}) {
   const [candidates, setCandidates] = useState(addresses)
   const [mint, setMint] = useState(addresses.length === 1 ? addresses[0] : '')
   const [nickname, setNickname] = useState('')
   const [tipTime, setTipTime] = useState(() => new Date())
-  const [sizeUsd, setSizeUsd] = useState<(typeof sizes)[number]>(50)
-  const [confirmed, setConfirmed] = useState(false)
+  const [sizeUsd, setSizeUsd] = useState<EntrySize>(50)
   const [notice, setNotice] = useState('')
   const token = useQuery({
     queryKey: ['token', mint],
@@ -120,6 +135,8 @@ function TipForm({ addresses }: { addresses: string[] }) {
     )
   }
 
+  if (showResult) return <TipResult token={token.data} nickname={nickname.trim()} tipTime={tipTime} sizeUsd={sizeUsd} />
+
   return (
     <View className="gap-4">
       <View className="gap-2">
@@ -146,55 +163,41 @@ function TipForm({ addresses }: { addresses: string[] }) {
           Data powered by CoinGecko API
         </Text>
       </View>
-      {confirmed ? (
-        <View className="gap-3">
-          <Text accessibilityLiveRegion="polite" className="text-white">
-            Tip confirmed
-          </Text>
-          <Text className="text-neutral-300">
-            {nickname.trim() || 'No nickname'} · {tipTime.toLocaleString()} · ${sizeUsd.toLocaleString('en-US')}
-          </Text>
-          <Button variant="secondary" onPress={() => setConfirmed(false)}>
-            Edit tip
+      <>
+        <Text className="text-white">From</Text>
+        <TextInput
+          accessibilityLabel="Sender nickname"
+          value={nickname}
+          onChangeText={setNickname}
+          placeholder="Nickname"
+          placeholderTextColor="#a3a3a3"
+          maxLength={80}
+          className="min-h-14 rounded-xl border border-neutral-700 px-4 text-white"
+        />
+        <Text className="text-white">Received {tipTime.toLocaleString()}</Text>
+        <View className="flex-row flex-wrap gap-2">
+          <Button variant="secondary" onPress={() => changeTime('date')}>
+            Change date
+          </Button>
+          <Button variant="secondary" onPress={() => changeTime('time')}>
+            Change time
           </Button>
         </View>
-      ) : (
-        <>
-          <Text className="text-white">From</Text>
-          <TextInput
-            accessibilityLabel="Sender nickname"
-            value={nickname}
-            onChangeText={setNickname}
-            placeholder="Nickname"
-            placeholderTextColor="#a3a3a3"
-            maxLength={80}
-            className="min-h-14 rounded-xl border border-neutral-700 px-4 text-white"
-          />
-          <Text className="text-white">Received {tipTime.toLocaleString()}</Text>
-          <View className="flex-row flex-wrap gap-2">
-            <Button variant="secondary" onPress={() => changeTime('date')}>
-              Change date
+        <Text className="text-white">Size</Text>
+        <View className="flex-row flex-wrap gap-2">
+          {entrySizes.map((size) => (
+            <Button
+              key={size}
+              accessibilityState={{ selected: size === sizeUsd }}
+              variant={size === sizeUsd ? 'primary' : 'secondary'}
+              onPress={() => setSizeUsd(size)}
+            >
+              ${size.toLocaleString('en-US')}
             </Button>
-            <Button variant="secondary" onPress={() => changeTime('time')}>
-              Change time
-            </Button>
-          </View>
-          <Text className="text-white">Size</Text>
-          <View className="flex-row flex-wrap gap-2">
-            {sizes.map((size) => (
-              <Button
-                key={size}
-                accessibilityState={{ selected: size === sizeUsd }}
-                variant={size === sizeUsd ? 'primary' : 'secondary'}
-                onPress={() => setSizeUsd(size)}
-              >
-                ${size.toLocaleString('en-US')}
-              </Button>
-            ))}
-          </View>
-          <Button onPress={() => setConfirmed(true)}>Confirm tip</Button>
-        </>
-      )}
+          ))}
+        </View>
+        <Button onPress={onShowResult}>Show result</Button>
+      </>
       {notice ? (
         <Text accessibilityLiveRegion="polite" className="text-neutral-300">
           {notice}

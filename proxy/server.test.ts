@@ -19,6 +19,7 @@ test('validates, coalesces, caches and rate-limits read-only upstream calls', as
         assert.equal(headers.get('x-api-key'), 'fixture-jup');
         assert.deepEqual([...url.searchParams.keys()], ['inputMint', 'outputMint', 'amount']);
         const inAmount = url.searchParams.get('amount');
+        if (inAmount === '3') return Response.json({ error: 'No routes found' }, { status: 400 });
         return inAmount === '1'
           ? Response.json({ error: 'Failed to get quotes' }, { status: 400 })
           : Response.json({ inputMint: mint, outputMint: usdc, inAmount, outAmount: '123', routePlan: [{}], transaction: 'ignore' });
@@ -74,4 +75,8 @@ test('validates, coalesces, caches and rate-limits read-only upstream calls', as
   assert.equal(quote.outAmount, '123');
   assert.deepEqual(await (await get(`/quote?amount=2&mint=${mint}`)).json(), quote);
   assert.equal(calls.length, 5);
+  await new Promise((resolve) => setTimeout(resolve, 1050));
+  const noRoute = await get(`/quote?mint=${mint}&amount=3`);
+  assert.equal(noRoute.status, 404);
+  assert.deepEqual(await noRoute.json(), { error: 'no_sell_route' });
 });

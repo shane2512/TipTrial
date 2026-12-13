@@ -44,12 +44,14 @@ The native Android app received live token metadata, a historical candle and a s
 On the Android 34 emulator, sharing a simulated SMS from Android Messages opened TipTrail and displayed live BONK metadata. The native build also passed paste, multiple-address selection, missing-address and pool-address checks, and a $5,000 draft confirmation. The draft stays on the confirmation screen until the results phase is implemented.
 
 ## Phase 4: Results (14 Dec, afternoon)
-- [ ] Tip price, peak and 24h return functions, with unit tests
-- [ ] Token decimals and Jupiter sell quote
-- [ ] Result screen with timestamps, labels and attribution
-- [ ] All failure states from the PRD
+- [x] Tip price, peak and 24h return functions, with unit tests
+- [x] Token decimals and Jupiter sell quote
+- [x] Result screen with timestamps, labels and attribution
+- [x] Market-data failure states from the PRD
 
 **Exit:** hand-check 2 tokens against GeckoTerminal and Jupiter.
+
+Checked BONK and WIF on the Android 34 emulator against GeckoTerminal candles and direct Jupiter quotes. Both used a $50 entry at `2026-12-12T12:00:00Z`. BONK used a minute open, reached a $50.56 paper peak, and showed −0.01% at 24 hours. WIF used an approximate hourly open, reached a $51.58 paper peak, and showed +1.62% at 24 hours. Live quotes were about 49.86 and 50.18 USDC, respectively, and WIF's timestamp updated on refresh. The emulator showed pending for a new tip and both the missing-history and quote-retry states for Bankpocalypse. The explicit no-route response passed a proxy fixture test.
 
 ## Phase 5: Sign and save (14 Dec, evening)
 - [ ] Build the record, sign through MWA, verify the signature

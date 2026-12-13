@@ -2,7 +2,7 @@
 
 TipTrail is a native Android app for checking what a Solana token tip would be worth on paper and what a live sell quote returns. It is being built for the CoinGecko × Superteam Seeker Mobile Apps track.
 
-The development build connects to Fake Wallet and signs a test message using Solana Mobile’s Mobile Wallet Adapter. Share or paste a token tip to look up the mint and confirm the sender, time, and hypothetical entry size. The market-data proxy serves token metadata, historical candles and quote-only USDC output. Results and signed tip history are planned in [phases.md](phases.md).
+The development build connects to Fake Wallet and signs a test message using Solana Mobile’s Mobile Wallet Adapter. Share or paste a token tip, confirm the sender, time, and hypothetical entry size, then view the paper entry, peak candle close, 24-hour return, and an indicative USDC sell quote. Signed tip history is planned in [phases.md](phases.md).
 
 ## Local development
 
