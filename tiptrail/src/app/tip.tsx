@@ -1,0 +1,98 @@
+import { setStringAsync } from 'expo-clipboard'
+import { useLocalSearchParams, useRouter } from 'expo-router'
+import { Button } from 'heroui-native/button'
+import { useState } from 'react'
+import { Alert, Text, View } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
+import { ShellUiPageHeader } from '@/features/shell/ui/shell-ui-page-header'
+import { useTipHistory } from '@/features/tips/tip-history'
+import { TipResult } from '@/features/tips/tip-result'
+
+export default function TipDetail() {
+  const { id } = useLocalSearchParams<{ id?: string }>()
+  const [tips, setTips] = useTipHistory()
+  const tip = tips?.find((item) => item.id === id)
+  const router = useRouter()
+  const [notice, setNotice] = useState('')
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/'))
+
+  function confirmDelete() {
+    Alert.alert('Delete this tip?', 'This removes the saved record from this device.', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: () => {
+          try {
+            setTips((rows) => rows?.filter((item) => item.id !== id))
+            back()
+          } catch {
+            setNotice('Couldn’t delete this tip. Try again.')
+          }
+        },
+      },
+    ])
+  }
+
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#000' }}>
+      <ShellUiPage>
+        <Button variant="secondary" onPress={back}>
+          Back
+        </Button>
+        <ShellUiPageHeader title="Tip detail" />
+        {tip ? (
+          <>
+            <View className="gap-2">
+              <Text className="text-neutral-300">Saved {new Date(tip.savedAt).toLocaleString()} · device time</Text>
+              <Text selectable className="text-neutral-300">
+                Pool {tip.entry.pool}
+              </Text>
+              {tip.signed ? (
+                <>
+                  <Text selectable className="text-neutral-300">
+                    Signed by {tip.signed.wallet}
+                  </Text>
+                  <Text selectable className="text-neutral-300">
+                    Signature (base64) {tip.signed.signature}
+                  </Text>
+                  <Button
+                    variant="secondary"
+                    onPress={() => {
+                      const signature = tip.signed?.signature
+                      if (signature)
+                        void setStringAsync(signature)
+                          .then(() => setNotice('Signature copied.'))
+                          .catch(() => setNotice('Couldn’t copy the signature.'))
+                    }}
+                  >
+                    Copy signature
+                  </Button>
+                </>
+              ) : null}
+              {notice ? (
+                <Text className="text-white" accessibilityLiveRegion="polite">
+                  {notice}
+                </Text>
+              ) : null}
+            </View>
+            <TipResult
+              key={tip.id}
+              token={{ ...tip.token, pools: [] }}
+              nickname={tip.nickname}
+              tipTime={new Date(tip.tipTime)}
+              sizeUsd={tip.sizeUsd}
+              saved={tip}
+            />
+            <Button variant="secondary" onPress={confirmDelete}>
+              Delete
+            </Button>
+          </>
+        ) : (
+          <Text className="text-white">Tip not found on this device.</Text>
+        )}
+      </ShellUiPage>
+    </SafeAreaView>
+  )
+}

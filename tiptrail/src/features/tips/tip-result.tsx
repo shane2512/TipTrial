@@ -1,11 +1,14 @@
 import { useQuery } from '@tanstack/react-query'
 import { Button } from 'heroui-native/button'
 import { useEffect, useState } from 'react'
-import { ActivityIndicator, Linking, Text, View } from 'react-native'
+import { ActivityIndicator, Text, View } from 'react-native'
 import type { TokenData } from '../../../../proxy/contracts'
+import { CoinGeckoAttribution } from '../market-data/coingecko-attribution'
 import { getSellQuote, MarketDataError } from '../market-data/market-data'
 import { daySeconds, formatUsdc, rawPosition, returnAt24h, type EntrySize } from './tip-calculations'
+import type { SavedTip } from './tip-history'
 import { getEntry, getPeak, priceAt } from './tip-market-data'
+import { TipSign } from './tip-sign'
 
 const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
 const percentage = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 2, signDisplay: 'always' })
@@ -16,11 +19,13 @@ export function TipResult({
   nickname,
   tipTime,
   sizeUsd,
+  saved,
 }: {
-  token: TokenData
+  token: Omit<TokenData, 'name'>
   nickname: string
   tipTime: Date
   sizeUsd: EntrySize
+  saved?: SavedTip
 }) {
   const tip = Math.floor(tipTime.getTime() / 1000)
   const target = tip + daySeconds
@@ -32,13 +37,15 @@ export function TipResult({
     return () => clearTimeout(timer)
   }, [target])
 
-  const entry = useQuery({
+  const entryQuery = useQuery({
     queryKey: ['entry', token.address, tip],
     queryFn: ({ signal }) => getEntry(token, tip, signal),
+    enabled: !saved,
     retry: false,
   })
-  const pool = entry.data?.pool ?? ''
-  const open = entry.data?.open
+  const entry = saved?.entry ?? entryQuery.data
+  const pool = entry?.pool ?? ''
+  const open = entry?.open
   const tokens = open === undefined ? 0 : sizeUsd / open
   let amount = ''
   if (open !== undefined) {
@@ -79,19 +86,19 @@ export function TipResult({
         </Text>
         <Text className="text-neutral-300">{timestamp(tip)}</Text>
       </View>
-      {entry.isPending ? (
+      {!saved && entryQuery.isPending ? (
         <View className="gap-2" accessibilityLiveRegion="polite">
           <ActivityIndicator />
           <Text className="text-center text-neutral-300">Loading historical data…</Text>
         </View>
-      ) : entry.isError ? (
+      ) : !saved && entryQuery.isError ? (
         <View className="gap-2">
           <Text accessibilityLiveRegion="polite" className="text-white">
             Couldn’t load historical data.
           </Text>
-          <Button onPress={() => void entry.refetch()}>Retry</Button>
+          <Button onPress={() => void entryQuery.refetch()}>Retry</Button>
         </View>
-      ) : !entry.data ? (
+      ) : !entry ? (
         <Text accessibilityLiveRegion="polite" className="text-white">
           Historical data unavailable for this token.
         </Text>
@@ -101,8 +108,8 @@ export function TipResult({
             <Text className="text-neutral-300">At tip time · paper</Text>
             <Text className="text-2xl font-semibold text-neutral-200">{dollars.format(sizeUsd)}</Text>
             <Text className="text-neutral-400">
-              Entry at ${entry.data.open.toLocaleString('en-US', { maximumSignificantDigits: 8 })} per token
-              {entry.data.approximate ? ' · approximate hourly open' : ' · minute open'}
+              Entry at ${entry.open.toLocaleString('en-US', { maximumSignificantDigits: 8 })} per token
+              {entry.approximate ? ' · approximate hourly open' : ' · minute open'}
             </Text>
             <Text className="mt-2 text-neutral-300">Peak since · paper</Text>
             {peak.isPending ? (
@@ -174,13 +181,20 @@ export function TipResult({
           <Text className="text-neutral-400">Entry ignores fees and price impact.</Text>
         </>
       )}
-      <Text
-        accessibilityRole="link"
-        className="text-sm text-neutral-300 underline"
-        onPress={() => void Linking.openURL('https://www.coingecko.com/en/api').catch(() => {})}
-      >
-        Data powered by CoinGecko API
-      </Text>
+      <CoinGeckoAttribution />
+      {entry ? (
+        <TipSign
+          draft={{
+            token: { address: token.address, symbol: token.symbol, decimals: token.decimals },
+            nickname,
+            tipTime: tipTime.toISOString(),
+            sizeUsd,
+            entry,
+            quote: quote.isError ? undefined : quote.data,
+          }}
+          saved={saved}
+        />
+      ) : null}
     </View>
   )
 }

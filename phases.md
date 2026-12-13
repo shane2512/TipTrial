@@ -54,11 +54,13 @@ On the Android 34 emulator, sharing a simulated SMS from Android Messages opened
 Checked BONK and WIF on the Android 34 emulator against GeckoTerminal candles and direct Jupiter quotes. Both used a $50 entry at `2026-12-12T12:00:00Z`. BONK used a minute open, reached a $50.56 paper peak, and showed −0.01% at 24 hours. WIF used an approximate hourly open, reached a $51.58 paper peak, and showed +1.62% at 24 hours. Live quotes were about 49.86 and 50.18 USDC, respectively, and WIF's timestamp updated on refresh. The emulator showed pending for a new tip and both the missing-history and quote-retry states for Bankpocalypse. The explicit no-route response passed a proxy fixture test.
 
 ## Phase 5: Sign and save (14 Dec, evening)
-- [ ] Build the record, sign through MWA, verify the signature
-- [ ] Local storage and History screen
-- [ ] Unsigned state and retry
+- [x] Build the record, sign through MWA, verify the signature
+- [x] Local storage and History screen
+- [x] Unsigned state and retry
 
 **Exit:** records survive a restart.
+
+On the Android 34 development build, a live WIF tip stayed unsigned after a Fake Wallet decline and survived an app force-stop. Signing again from History verified the signature on the same saved record. The signed record survived a cold emulator restart, and its signature could be copied before deleting the test record. Opening the detail requested a fresh Jupiter quote. TypeScript, lint, formatting, six tests, Android prebuild and Android bundle export passed. The release APK and additional chat-app checks are deferred.
 
 ## Phase 6: Scorecard and follow-up (15 Dec, until noon)
 - [ ] Sender scorecard with the 5-tip minimum

@@ -17,7 +17,7 @@ export async function priceAt(pool: string, mint: string, timestamp: number, sig
   return null
 }
 
-export async function getEntry(token: TokenData, timestamp: number, signal: AbortSignal) {
+export async function getEntry(token: Pick<TokenData, 'address' | 'pools'>, timestamp: number, signal: AbortSignal) {
   for (const { address: pool } of token.pools) {
     const price = await priceAt(pool, token.address, timestamp, signal)
     if (price) return { pool, ...price }
