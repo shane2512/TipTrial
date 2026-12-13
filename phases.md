@@ -1,0 +1,91 @@
+# TipTrail: Build Phases
+
+**Deadline:** appears to be 15 Dec 23:59 UTC (16 Dec 5:29 AM IST). Confirm on the listing.
+**Target submit:** 15 Dec, 8:00 PM IST.
+
+Don't start a phase until the previous exit check passes. Commit after each one.
+
+## Phase 0: Prove the data (13 Dec, 6:30–8:00 PM)
+- [ ] Confirm the deadline and that you are registered
+- [ ] Get a CoinGecko key (Analyst if you have it, else Demo) and a Jupiter key
+- [ ] Test 5 real tokens, including 1 dead one: token info, candles at a past time, sell quote
+- [ ] Note which fail and why
+
+**Exit:** at least 3 tokens return all three. If not, stop and rethink.
+
+## Phase 1: Skeleton (13 Dec, 8:00–10:00 PM)
+- [ ] `npx solana-mobile@latest create` with an Expo template
+- [ ] Development build runs on a device or emulator
+- [ ] Install Fake Wallet; connect and sign a test message
+- [ ] Public GitHub repo, `.gitignore`, `.env.example`
+
+**Exit:** connect and sign both work.
+
+## Phase 2: Proxy (13 Dec, 10:00 PM – midnight)
+- [ ] Routes `/token`, `/ohlcv`, `/quote`
+- [ ] Input validation, caching, rate limit
+- [ ] Deploy and check from the phone
+
+**Exit:** the app gets live data and contains no keys.
+
+## Phase 3: Capture a tip (14 Dec, morning)
+- [ ] Paste field and address extraction (base58, 32 bytes)
+- [ ] Confirm screen with nickname, time and size
+- [ ] Android share target (`expo-share-intent` or equivalent)
+
+**Exit:** sharing from a chat app opens the confirm screen. If sharing isn't working by noon, move on with paste and return in Phase 6.
+
+## Phase 4: Results (14 Dec, afternoon)
+- [ ] Tip price, peak and 24h return functions, with unit tests
+- [ ] Token decimals and Jupiter sell quote
+- [ ] Result screen with timestamps, labels and attribution
+- [ ] All failure states from the PRD
+
+**Exit:** hand-check 2 tokens against GeckoTerminal and Jupiter.
+
+## Phase 5: Sign and save (14 Dec, evening)
+- [ ] Build the record, sign through MWA, verify the signature
+- [ ] Local storage and History screen
+- [ ] Unsigned state and retry
+
+**Exit:** records survive a restart.
+
+## Phase 6: Scorecard and follow-up (15 Dec, until noon)
+- [ ] Sender scorecard with the 5-tip minimum
+- [ ] 24h local notification: "Your 24h result is ready"
+- [ ] Fix share intent if still open
+
+**Exit:** if it's noon and either is unfinished, hide it.
+
+## Phase 7: Harden and build (15 Dec, noon–4:00 PM)
+- [ ] Signed release APK
+- [ ] Fresh install: full flow with Fake Wallet, twice
+- [ ] Test offline, wrong input and rejected signature
+- [ ] Search the repo and APK for keys
+- [ ] Publish the APK as a GitHub release
+
+**Exit:** someone else can install and use it without your help. Feature freeze.
+
+## Phase 8: Submit (15 Dec, 4:00–8:00 PM)
+- [ ] README: setup, "How CoinGecko API is used", "How Solana Mobile is used", 2–4 screenshots
+- [ ] Demo video, 3 minutes or less, viewable by link
+- [ ] Keep the proxy running through judging (winners due 22 Dec)
+- [ ] Submit on Superteam Earn and open every link while logged out
+
+### Video outline
+| Time | Show |
+|---|---|
+| 0:00–0:20 | The problem and the pitch |
+| 0:20–0:40 | Wallet connect |
+| 0:40–1:40 | Share a real tip and read the result |
+| 1:40–2:10 | Sign the record |
+| 2:10–2:40 | A dead token and the scorecard |
+| 2:40–3:00 | CoinGecko and Solana usage |
+
+## Cut order if late
+1. Notification
+2. Scorecard
+3. $5,000 size option
+4. Visual polish
+
+Never cut: wallet connect and sign, result screen, attribution, key proxy.
