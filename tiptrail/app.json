@@ -50,6 +50,7 @@
     "scheme": "tiptrail",
     "slug": "tiptrail",
     "userInterfaceStyle": "dark",
+    "version": "0.1.0",
     "web": {
       "favicon": "./assets/images/favicon.png",
       "output": "static"
