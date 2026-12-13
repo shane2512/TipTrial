@@ -17,13 +17,13 @@ The live probe passed on 13 Dec 2026 with CoinGecko Analyst. BONK, WIF, JUP and 
 
 ## Phase 1: Skeleton (13 Dec, 8:00–10:00 PM)
 - [x] `npx solana-mobile@latest create` with an Expo template
-- [ ] Development build runs on a device or emulator
+- [x] Development build runs on a device or emulator
 - [ ] Install Fake Wallet; connect and sign a test message
 - [ ] Public GitHub repo, `.gitignore`, `.env.example`
 
 **Exit:** connect and sign both work.
 
-The Expo scaffold in `tiptrail/` passed strict TypeScript checking, Android bundle export and Android prebuild. The Gradle build is pending a local JDK. Fake Wallet verification requires a connected Android device or emulator.
+The Expo scaffold in `tiptrail/` passed strict TypeScript checking, Android bundle export and Android prebuild. The x86-64 development APK launched and displayed the welcome screen on a Pixel 6 emulator running Android 34. Fake Wallet is installed on that emulator. Wallet connection and message signing still need confirmation. The Windows build used a workspace-local JDK 17 and Ninja 1.13.2 to handle generated paths over 260 characters.
 
 ## Phase 2: Proxy (13 Dec, 10:00 PM – midnight)
 - [ ] Routes `/token`, `/ohlcv`, `/quote`

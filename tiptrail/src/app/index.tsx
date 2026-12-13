@@ -11,7 +11,7 @@ export default function Welcome() {
   const { account, connect, signMessages } = useMobileWallet()
 
   return (
-    <SafeAreaView className="flex-1 bg-black">
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#000' }}>
       <ShellUiPage centered>
         <ShellUiPageHeader title="TipTrail" description={'He said it did 5x.\nWhat would you have now?'} />
         {account ? (
