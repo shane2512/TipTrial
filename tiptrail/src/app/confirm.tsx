@@ -25,7 +25,7 @@ function ConfirmScreen({ addresses }: { addresses: string[] }) {
   const [isResult, setIsResult] = useState(false)
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#090b0c' }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#f7f6f2' }}>
       <ShellUiPage>
         <Button
           variant="secondary"
@@ -86,7 +86,7 @@ function TipForm({
   if (!mint) {
     return candidates.length ? (
       <View className="gap-3">
-        <Text className="text-white">Choose the token address.</Text>
+        <Text className="text-[#1c1d1f]">Choose the token address.</Text>
         {candidates.map((address) => (
           <Button key={address} variant="secondary" onPress={() => setMint(address)}>
             {address}
@@ -102,7 +102,7 @@ function TipForm({
     return (
       <View className="gap-2">
         <ActivityIndicator />
-        <Text className="text-center text-white">Looking up token…</Text>
+        <Text className="text-center text-[#1c1d1f]">Looking up token…</Text>
       </View>
     )
   }
@@ -119,7 +119,7 @@ function TipForm({
             : 'Couldn’t look up this token.'
     return (
       <View className="gap-3">
-        <Text accessibilityLiveRegion="polite" className="text-white">
+        <Text accessibilityLiveRegion="polite" className="text-[#1c1d1f]">
           {message}
         </Text>
         {code !== 'pool_address' && code !== 'token_not_found' ? (
@@ -139,12 +139,12 @@ function TipForm({
 
   return (
     <View className="gap-4">
-      <View className="gap-3 rounded-3xl border border-[#29332d] bg-[#151a17] p-6">
-        <Text className="text-sm font-semibold text-[#9ed2ad]">TOKEN FOUND</Text>
-        <Text className="text-2xl font-semibold text-white">
+      <View className="gap-3 rounded-3xl border border-[#e4e2dc] bg-white p-6">
+        <Text className="text-sm font-semibold text-[#105d4e]">TOKEN FOUND</Text>
+        <Text className="text-2xl font-semibold text-[#1c1d1f]">
           {token.data.name} ({token.data.symbol})
         </Text>
-        <Text selectable className="text-neutral-300">
+        <Text selectable className="text-[#62636b]">
           {token.data.address}
         </Text>
         <Button
@@ -155,7 +155,7 @@ function TipForm({
         </Button>
         <Text
           accessibilityRole="link"
-          className="text-sm text-neutral-300 underline"
+          className="text-sm text-[#62636b] underline"
           onPress={() =>
             void Linking.openURL('https://www.coingecko.com/en/api').catch(() => setNotice('Couldn’t open CoinGecko.'))
           }
@@ -164,7 +164,7 @@ function TipForm({
         </Text>
       </View>
       <>
-        <Text className="text-white">From</Text>
+        <Text className="text-[#1c1d1f]">From</Text>
         <TextInput
           accessibilityLabel="Sender nickname"
           value={nickname}
@@ -172,9 +172,9 @@ function TipForm({
           placeholder="Nickname"
           placeholderTextColor="#a3a3a3"
           maxLength={80}
-          className="min-h-14 rounded-2xl border border-[#303735] bg-[#171c1a] px-4 text-white"
+          className="min-h-14 rounded-2xl border border-[#e4e2dc] bg-white px-4 text-[#1c1d1f]"
         />
-        <Text className="text-white">Received {tipTime.toLocaleString()}</Text>
+        <Text className="text-[#1c1d1f]">Received {tipTime.toLocaleString()}</Text>
         <View className="flex-row flex-wrap gap-2">
           <Button variant="secondary" onPress={() => changeTime('date')}>
             Change date
@@ -183,7 +183,7 @@ function TipForm({
             Change time
           </Button>
         </View>
-        <Text className="text-white">Size</Text>
+        <Text className="text-[#1c1d1f]">Size</Text>
         <View className="flex-row flex-wrap gap-2">
           {entrySizes.map((size) => (
             <Button
@@ -199,7 +199,7 @@ function TipForm({
         <Button onPress={onShowResult}>Show result</Button>
       </>
       {notice ? (
-        <Text accessibilityLiveRegion="polite" className="text-neutral-300">
+        <Text accessibilityLiveRegion="polite" className="text-[#62636b]">
           {notice}
         </Text>
       ) : null}

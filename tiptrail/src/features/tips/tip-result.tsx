@@ -80,81 +80,81 @@ export function TipResult({
   return (
     <View className="gap-5">
       <View className="gap-1">
-        <Text className="text-xl font-semibold text-white">
+        <Text className="text-xl font-semibold text-[#1c1d1f]">
           {token.symbol}
           {nickname ? ` · tip from ${nickname}` : ''}
         </Text>
-        <Text className="text-neutral-300">{timestamp(tip)}</Text>
+        <Text className="text-[#62636b]">{timestamp(tip)}</Text>
       </View>
       {!saved && entryQuery.isPending ? (
         <View className="gap-2" accessibilityLiveRegion="polite">
           <ActivityIndicator />
-          <Text className="text-center text-neutral-300">Loading historical data…</Text>
+          <Text className="text-center text-[#62636b]">Loading historical data…</Text>
         </View>
       ) : !saved && entryQuery.isError ? (
         <View className="gap-2">
-          <Text accessibilityLiveRegion="polite" className="text-white">
+          <Text accessibilityLiveRegion="polite" className="text-[#1c1d1f]">
             Couldn’t load historical data.
           </Text>
           <Button onPress={() => void entryQuery.refetch()}>Retry</Button>
         </View>
       ) : !entry ? (
-        <Text accessibilityLiveRegion="polite" className="text-white">
+        <Text accessibilityLiveRegion="polite" className="text-[#1c1d1f]">
           Historical data unavailable for this token.
         </Text>
       ) : (
         <>
-          <View className="gap-2 rounded-3xl border border-[#292f2c] bg-[#151a17] p-6">
-            <Text className="text-neutral-300">At tip time · paper</Text>
-            <Text className="text-2xl font-semibold text-neutral-200">{dollars.format(sizeUsd)}</Text>
-            <Text className="text-neutral-300">
+          <View className="gap-2 rounded-3xl border border-[#e4e2dc] bg-white p-6">
+            <Text className="text-[#62636b]">At tip time · paper</Text>
+            <Text className="text-2xl font-semibold text-[#5e6067]">{dollars.format(sizeUsd)}</Text>
+            <Text className="text-[#62636b]">
               Entry at ${entry.open.toLocaleString('en-US', { maximumSignificantDigits: 8 })} per token
               {entry.approximate ? ' · approximate hourly open' : ' · minute open'}
             </Text>
-            <Text className="mt-2 text-neutral-300">Peak since · paper</Text>
+            <Text className="mt-2 text-[#62636b]">Peak since · paper</Text>
             {peak.isPending ? (
-              <Text className="text-neutral-300">Loading peak…</Text>
+              <Text className="text-[#62636b]">Loading peak…</Text>
             ) : peak.isError ? (
               <>
-                <Text className="text-neutral-300">Couldn’t load peak.</Text>
+                <Text className="text-[#62636b]">Couldn’t load peak.</Text>
                 <Button variant="secondary" onPress={() => void peak.refetch()}>
                   Retry peak
                 </Button>
               </>
             ) : close ? (
               <>
-                <Text className="text-2xl font-semibold text-neutral-200">{dollars.format(close.value)}</Text>
-                <Text className="text-neutral-300">
+                <Text className="text-2xl font-semibold text-[#5e6067]">{dollars.format(close.value)}</Text>
+                <Text className="text-[#62636b]">
                   {timestamp(close.timestamp)} · {peak.data?.timeframe} candle close
                 </Text>
               </>
             ) : (
-              <Text className="text-neutral-300">No completed candles since the tip.</Text>
+              <Text className="text-[#62636b]">No completed candles since the tip.</Text>
             )}
           </View>
-          <View className="gap-3 rounded-3xl border border-[#3c5b4a] bg-[#1a2920] p-6" accessibilityLiveRegion="polite">
-            <Text className="font-semibold text-white">Sell today</Text>
+          <View className="gap-3 rounded-3xl border border-[#e4e2dc] bg-white p-6" accessibilityLiveRegion="polite">
+            <Text className="font-semibold tracking-widest text-[#105d4e]">SELL TODAY</Text>
             {!amount ? (
-              <Text className="text-white">
+              <Text className="text-[#1c1d1f]">
                 Couldn’t get a quote. This amount cannot be represented in the mint’s raw units.
               </Text>
             ) : quote.isFetching ? (
-              <Text className="text-neutral-300">Getting a Jupiter quote…</Text>
+              <Text className="text-[#62636b]">Getting a Jupiter quote…</Text>
             ) : quote.isError ? (
-              <Text className="text-white">{noRoute ? 'No sell route found right now.' : "Couldn't get a quote."}</Text>
+              <Text className="text-[#1c1d1f]">
+                {noRoute ? 'No sell route found right now.' : "Couldn't get a quote."}
+              </Text>
             ) : quote.data ? (
               <>
-                <Text className="text-4xl font-semibold tracking-tight text-white">
+                <Text className="text-4xl font-semibold tracking-tight text-[#1c1d1f]">
                   {formatUsdc(quote.data.outAmount)} USDC
                 </Text>
-                <Text className="text-neutral-300">
-                  Jupiter quote · {new Date(quote.data.quotedAt).toLocaleString()}
-                </Text>
+                <Text className="text-[#62636b]">Jupiter quote · {new Date(quote.data.quotedAt).toLocaleString()}</Text>
               </>
             ) : (
-              <Text className="text-neutral-300">Getting a Jupiter quote…</Text>
+              <Text className="text-[#62636b]">Getting a Jupiter quote…</Text>
             )}
-            <Text className="text-neutral-300">Quote only. A sale may return a different amount.</Text>
+            <Text className="text-[#62636b]">Quote only. A sale may return a different amount.</Text>
             {amount ? (
               <Button variant="secondary" isDisabled={quote.isFetching} onPress={() => void quote.refetch()}>
                 {quote.isError && !noRoute ? 'Retry quote' : 'Refresh quote'}
@@ -162,7 +162,7 @@ export function TipResult({
             ) : null}
           </View>
           <View className="gap-2">
-            <Text className="text-white">
+            <Text className="text-[#1c1d1f]">
               24h after tip ·{' '}
               {now < target
                 ? 'pending'
@@ -173,14 +173,14 @@ export function TipResult({
                     : percentage.format(after24h)}
               {after24h !== undefined && price24h.data?.approximate ? ' · approximate' : ''}
             </Text>
-            {after24h !== undefined ? <Text className="text-neutral-300">{timestamp(target)}</Text> : null}
+            {after24h !== undefined ? <Text className="text-[#62636b]">{timestamp(target)}</Text> : null}
             {price24h.isError ? (
               <Button variant="secondary" onPress={() => void price24h.refetch()}>
                 Retry 24h return
               </Button>
             ) : null}
           </View>
-          <Text className="text-neutral-300">Entry ignores fees and price impact.</Text>
+          <Text className="text-[#62636b]">Entry ignores fees and price impact.</Text>
         </>
       )}
       <CoinGeckoAttribution />

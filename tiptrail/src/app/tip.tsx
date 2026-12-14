@@ -39,7 +39,7 @@ export default function TipDetail() {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#090b0c' }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#f7f6f2' }}>
       <ShellUiPage>
         <Button variant="secondary" onPress={back}>
           Back
@@ -48,16 +48,16 @@ export default function TipDetail() {
         {tip ? (
           <>
             <View className="gap-2">
-              <Text className="text-neutral-300">Saved {new Date(tip.savedAt).toLocaleString()} · device time</Text>
-              <Text selectable className="text-neutral-300">
+              <Text className="text-[#62636b]">Saved {new Date(tip.savedAt).toLocaleString()} · device time</Text>
+              <Text selectable className="text-[#62636b]">
                 Pool {tip.entry.pool}
               </Text>
               {tip.signed ? (
                 <>
-                  <Text selectable className="text-neutral-300">
+                  <Text selectable className="text-[#62636b]">
                     Signed by {tip.signed.wallet}
                   </Text>
-                  <Text selectable className="text-neutral-300">
+                  <Text selectable className="text-[#62636b]">
                     Signature (base64) {tip.signed.signature}
                   </Text>
                   <Button
@@ -75,7 +75,7 @@ export default function TipDetail() {
                 </>
               ) : null}
               {notice ? (
-                <Text className="text-white" accessibilityLiveRegion="polite">
+                <Text className="text-[#1c1d1f]" accessibilityLiveRegion="polite">
                   {notice}
                 </Text>
               ) : null}
@@ -93,7 +93,7 @@ export default function TipDetail() {
             </Button>
           </>
         ) : (
-          <Text className="text-white">Tip not found on this device.</Text>
+          <Text className="text-[#1c1d1f]">Tip not found on this device.</Text>
         )}
       </ShellUiPage>
     </SafeAreaView>

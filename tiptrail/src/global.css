@@ -7,12 +7,12 @@
 @layer theme {
   :root {
     @variant light {
-      --accent: #a5e9b5;
-      --accent-foreground: #112017;
+      --accent: #105d4e;
+      --accent-foreground: #ffffff;
     }
     @variant dark {
-      --accent: #a5e9b5;
-      --accent-foreground: #112017;
+      --accent: #105d4e;
+      --accent-foreground: #ffffff;
     }
   }
 }
