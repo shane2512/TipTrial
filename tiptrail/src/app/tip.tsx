@@ -1,6 +1,6 @@
 import { setStringAsync } from 'expo-clipboard'
 import { useLocalSearchParams, useRouter } from 'expo-router'
-import { Button } from 'heroui-native/button'
+import { Button } from '@/features/shell/ui/button'
 import { useState } from 'react'
 import { Alert, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -39,7 +39,7 @@ export default function TipDetail() {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#f7f6f2' }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#101010' }}>
       <ShellUiPage>
         <ScreenHeader title="Tip detail" onBack={back} />
         {tip ? (
@@ -52,20 +52,22 @@ export default function TipDetail() {
               sizeUsd={tip.sizeUsd}
               saved={tip}
             />
-            <View className="gap-3 rounded-2xl border border-[#e4e2dc] bg-white p-5">
-              <Text accessibilityRole="header" className="text-base font-semibold text-[#1c1d1f]">
+            <View className="gap-3 rounded-3xl border border-line bg-panel p-5">
+              <Text accessibilityRole="header" className="text-base font-mediumface text-white">
                 Record details
               </Text>
-              <Text className="text-[#62636b]">Saved {new Date(tip.savedAt).toLocaleString()} · device time</Text>
-              <Text selectable className="text-[#62636b]">
+              <Text className="font-inter text-muted">
+                Saved {new Date(tip.savedAt).toLocaleString()} · device time
+              </Text>
+              <Text selectable className="font-inter text-muted">
                 Pool {tip.entry.pool}
               </Text>
               {tip.signed ? (
                 <>
-                  <Text selectable className="text-[#62636b]">
+                  <Text selectable className="font-inter text-muted">
                     Signed by {tip.signed.wallet}
                   </Text>
-                  <Text selectable className="text-[#62636b]">
+                  <Text selectable className="font-inter text-muted">
                     Signature (base64) {tip.signed.signature}
                   </Text>
                   <Button
@@ -83,17 +85,17 @@ export default function TipDetail() {
                 </>
               ) : null}
               {notice ? (
-                <Text className="text-[#1c1d1f]" accessibilityLiveRegion="polite">
+                <Text className="font-inter text-white" accessibilityLiveRegion="polite">
                   {notice}
                 </Text>
               ) : null}
             </View>
-            <Button variant="secondary" onPress={confirmDelete}>
+            <Button variant="danger" onPress={confirmDelete}>
               Delete
             </Button>
           </>
         ) : (
-          <Text className="text-[#1c1d1f]">Tip not found on this device.</Text>
+          <Text className="font-inter text-white">Tip not found on this device.</Text>
         )}
       </ShellUiPage>
     </SafeAreaView>

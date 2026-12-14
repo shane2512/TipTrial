@@ -10,7 +10,7 @@ export function BottomNavigation({ active }: { active: 'home' | 'senders' | 'set
     { key: 'settings' as const, label: 'Settings', icon: 'settings-outline' as const, route: '/settings' as const },
   ]
   return (
-    <View className="flex-row border-t border-[#e4e2dc] bg-[#f7f6f2] px-4 py-2">
+    <View className="flex-row border-t border-line bg-ink px-4 py-2">
       {items.map((item) => (
         <Pressable
           key={item.key}
@@ -21,8 +21,18 @@ export function BottomNavigation({ active }: { active: 'home' | 'senders' | 'set
           }}
           className="min-h-14 flex-1 items-center justify-center gap-1"
         >
-          <Ionicons name={item.icon} size={22} color={active === item.key ? '#105d4e' : '#62636b'} />
-          <Text className={active === item.key ? 'text-xs font-semibold text-[#105d4e]' : 'text-xs text-[#62636b]'}>
+          <View
+            className={
+              active === item.key
+                ? 'h-10 w-10 items-center justify-center rounded-full bg-[#e72e00]'
+                : 'h-10 w-10 items-center justify-center rounded-full bg-panel'
+            }
+          >
+            <Ionicons name={item.icon} size={21} color="white" />
+          </View>
+          <Text
+            className={active === item.key ? 'text-xs font-mediumface text-white' : 'text-xs font-inter text-muted'}
+          >
             {item.label}
           </Text>
         </Pressable>

@@ -1,4 +1,4 @@
-import { Button } from 'heroui-native/button'
+import { Button } from '@/features/shell/ui/button'
 import { useState } from 'react'
 import { Text, TextInput, View } from 'react-native'
 import { extractAddresses } from './extract-addresses'
@@ -29,16 +29,16 @@ export function TipAddressField({
         autoCapitalize="none"
         autoCorrect={false}
         autoComplete="off"
-        className="min-h-16 rounded-2xl border border-[#e4e2dc] bg-white px-5 py-4 text-base text-[#1c1d1f]"
+        className="font-inter min-h-16 rounded-3xl border border-line bg-panel px-5 py-4 text-base text-white"
         onChangeText={setText}
         onSubmitEditing={submit}
         placeholder="Paste a token address"
-        placeholderTextColor="#85878c"
+        placeholderTextColor="#aaa"
         returnKeyType="go"
         value={text}
       />
       {missing ? (
-        <Text accessibilityLiveRegion="polite" className="text-[#62636b]">
+        <Text accessibilityLiveRegion="polite" className="font-inter text-muted">
           Paste the token address.
         </Text>
       ) : null}

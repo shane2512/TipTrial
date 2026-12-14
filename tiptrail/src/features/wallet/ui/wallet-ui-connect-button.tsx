@@ -1,4 +1,5 @@
-import { Button, type ButtonRootProps } from 'heroui-native/button'
+import { Button } from '@/features/shell/ui/button'
+import { useState } from 'react'
 import { useToast } from 'heroui-native/toast'
 import type { PropsWithChildren } from 'react'
 
@@ -41,12 +42,13 @@ function isWalletConnectionCanceled(error: unknown) {
 export function WalletUiConnectButton({
   children = 'Connect Wallet',
   connect,
-  size,
-}: PropsWithChildren<{ connect: () => Promise<unknown>; size?: ButtonRootProps['size'] }>) {
+}: PropsWithChildren<{ connect: () => Promise<unknown> }>) {
+  const [busy, setBusy] = useState(false)
   const { toast } = useToast()
 
   async function handleConnect() {
     try {
+      setBusy(true)
       toast.hide(WALLET_CONNECT_TOAST_ID)
       await connect()
     } catch (error) {
@@ -67,12 +69,14 @@ export function WalletUiConnectButton({
         placement: 'bottom',
         variant: isCanceled ? 'warning' : 'danger',
       })
+    } finally {
+      setBusy(false)
     }
   }
 
   return (
-    <Button size={size} onPress={() => void handleConnect()}>
-      {children}
+    <Button isDisabled={busy} onPress={() => void handleConnect()}>
+      {busy ? 'Connecting…' : children}
     </Button>
   )
 }

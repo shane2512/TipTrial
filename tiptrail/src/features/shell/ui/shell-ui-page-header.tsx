@@ -1,3 +1,4 @@
+import { Mark } from './brand'
 import Ionicons from '@expo/vector-icons/Ionicons'
 import type { ComponentProps, ReactNode } from 'react'
 import { Text, View } from 'react-native'
@@ -14,11 +15,11 @@ export function ShellUiPageHeader({
   return (
     <View className="gap-2">
       <View className="flex-row items-center gap-3">
-        {icon}
-        <Text className="flex-1 text-3xl font-semibold tracking-tight text-[#1c1d1f]">{title}</Text>
+        {icon ?? <Mark />}
+        <Text className="flex-1 text-4xl font-mediumface tracking-tight text-white">{title}</Text>
       </View>
       {typeof description === 'string' ? (
-        <Text className="text-base leading-6 text-[#62636b]">{description}</Text>
+        <Text className="font-inter text-base leading-6 text-muted">{description}</Text>
       ) : (
         description
       )}

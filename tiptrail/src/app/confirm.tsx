@@ -2,7 +2,7 @@ import { DateTimePickerAndroid } from '@react-native-community/datetimepicker'
 import { useQuery } from '@tanstack/react-query'
 import { setStringAsync } from 'expo-clipboard'
 import { useLocalSearchParams, useRouter } from 'expo-router'
-import { Button } from 'heroui-native/button'
+import { Button } from '@/features/shell/ui/button'
 import { useState } from 'react'
 import { ActivityIndicator, Linking, Text, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -25,7 +25,7 @@ function ConfirmScreen({ addresses }: { addresses: string[] }) {
   const [isResult, setIsResult] = useState(false)
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#f7f6f2' }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#101010' }}>
       <ShellUiPage>
         <ScreenHeader
           title={isResult ? 'Tip result' : 'Confirm tip'}
@@ -83,7 +83,7 @@ function TipForm({
   if (!mint) {
     return candidates.length ? (
       <View className="gap-3">
-        <Text className="text-[#1c1d1f]">Choose the token address.</Text>
+        <Text className="font-inter text-white">Choose the token address.</Text>
         {candidates.map((address) => (
           <Button key={address} variant="secondary" onPress={() => setMint(address)}>
             {address}
@@ -98,8 +98,8 @@ function TipForm({
   if (token.isPending) {
     return (
       <View className="gap-2">
-        <ActivityIndicator />
-        <Text className="text-center text-[#1c1d1f]">Looking up token…</Text>
+        <ActivityIndicator color="#ff7958" />
+        <Text className="font-inter text-center text-white">Looking up token…</Text>
       </View>
     )
   }
@@ -116,7 +116,7 @@ function TipForm({
             : 'Couldn’t look up this token.'
     return (
       <View className="gap-3">
-        <Text accessibilityLiveRegion="polite" className="text-[#1c1d1f]">
+        <Text accessibilityLiveRegion="polite" className="font-inter text-white">
           {message}
         </Text>
         {code !== 'pool_address' && code !== 'token_not_found' ? (
@@ -136,12 +136,12 @@ function TipForm({
 
   return (
     <View className="gap-4">
-      <View className="gap-3 rounded-3xl border border-[#e4e2dc] bg-white p-6">
-        <Text className="text-sm font-semibold text-[#105d4e]">TOKEN FOUND</Text>
-        <Text className="text-2xl font-semibold text-[#1c1d1f]">
+      <View className="gap-3 rounded-3xl border border-line bg-panel p-6">
+        <Text className="text-sm font-mediumface text-flame">● Token found</Text>
+        <Text className="text-2xl font-mediumface text-white">
           {token.data.name} ({token.data.symbol})
         </Text>
-        <Text selectable className="text-[#62636b]">
+        <Text selectable className="font-inter text-muted">
           {token.data.address}
         </Text>
         <Button
@@ -152,7 +152,7 @@ function TipForm({
         </Button>
         <Text
           accessibilityRole="link"
-          className="text-sm text-[#62636b] underline"
+          className="font-inter text-sm text-muted underline"
           onPress={() =>
             void Linking.openURL('https://www.coingecko.com/en/api').catch(() => setNotice('Couldn’t open CoinGecko.'))
           }
@@ -161,26 +161,38 @@ function TipForm({
         </Text>
       </View>
       <>
-        <Text className="text-[#1c1d1f]">From</Text>
+        <Text className="font-inter text-white">From</Text>
         <TextInput
           accessibilityLabel="Sender nickname"
           value={nickname}
           onChangeText={setNickname}
           placeholder="Nickname"
-          placeholderTextColor="#707278"
+          placeholderTextColor="#aaa"
           maxLength={80}
-          className="min-h-14 rounded-2xl border border-[#e4e2dc] bg-white px-4 text-[#1c1d1f]"
+          className="font-inter min-h-14 rounded-3xl border border-line bg-panel px-4 text-white"
         />
-        <Text className="text-[#1c1d1f]">Received {tipTime.toLocaleString()}</Text>
+        <Text className="font-inter text-white">Received</Text>
         <View className="flex-row flex-wrap gap-2">
-          <Button variant="secondary" onPress={() => changeTime('date')}>
-            Change date
-          </Button>
-          <Button variant="secondary" onPress={() => changeTime('time')}>
-            Change time
-          </Button>
+          <View style={{ flexGrow: 1, flexBasis: 156 }}>
+            <Button
+              accessibilityLabel={`Change date, ${tipTime.toLocaleDateString()}`}
+              variant="secondary"
+              onPress={() => changeTime('date')}
+            >
+              {tipTime.toLocaleDateString()}
+            </Button>
+          </View>
+          <View style={{ flexGrow: 1, flexBasis: 144 }}>
+            <Button
+              accessibilityLabel={`Change time, ${tipTime.toLocaleTimeString()}`}
+              variant="secondary"
+              onPress={() => changeTime('time')}
+            >
+              {tipTime.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
+            </Button>
+          </View>
         </View>
-        <Text className="text-[#1c1d1f]">Size</Text>
+        <Text className="font-inter text-white">Size</Text>
         <View className="flex-row flex-wrap gap-2">
           {entrySizes.map((size) => (
             <Button
@@ -196,7 +208,7 @@ function TipForm({
         <Button onPress={onShowResult}>Show result</Button>
       </>
       {notice ? (
-        <Text accessibilityLiveRegion="polite" className="text-[#62636b]">
+        <Text accessibilityLiveRegion="polite" className="font-inter text-muted">
           {notice}
         </Text>
       ) : null}

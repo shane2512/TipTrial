@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { Button } from 'heroui-native/button'
+import { Button } from '@/features/shell/ui/button'
 import { useEffect, useState } from 'react'
 import { ActivityIndicator, Text, View } from 'react-native'
 import type { TokenData } from '../../../../proxy/contracts'
@@ -78,87 +78,90 @@ export function TipResult({
   const after24h = open !== undefined && price24h.data ? returnAt24h(open, price24h.data.open) : undefined
 
   return (
-    <View className="gap-5">
+    <View className="gap-3">
       <View className="gap-1">
-        <Text className="text-xl font-semibold text-[#1c1d1f]">
+        <Text className="text-xl font-mediumface text-white">
           {token.symbol}
           {nickname ? ` · tip from ${nickname}` : ''}
         </Text>
-        <Text className="text-[#62636b]">{timestamp(tip)}</Text>
+        <Text className="font-inter text-muted">{timestamp(tip)}</Text>
       </View>
       {!saved && entryQuery.isPending ? (
         <View className="gap-2" accessibilityLiveRegion="polite">
-          <ActivityIndicator />
-          <Text className="text-center text-[#62636b]">Loading historical data…</Text>
+          <ActivityIndicator color="#ff7958" />
+          <Text className="font-inter text-center text-muted">Loading historical data…</Text>
         </View>
       ) : !saved && entryQuery.isError ? (
         <View className="gap-2">
-          <Text accessibilityLiveRegion="polite" className="text-[#1c1d1f]">
+          <Text accessibilityLiveRegion="polite" className="font-inter text-white">
             Couldn’t load historical data.
           </Text>
           <Button onPress={() => void entryQuery.refetch()}>Retry</Button>
         </View>
       ) : !entry ? (
-        <Text accessibilityLiveRegion="polite" className="text-[#1c1d1f]">
+        <Text accessibilityLiveRegion="polite" className="font-inter text-white">
           Historical data unavailable for this token.
         </Text>
       ) : (
         <>
-          <View className="gap-3 rounded-2xl border border-[#e4e2dc] bg-white p-5">
+          <View className="gap-3 rounded-3xl border border-line bg-panel p-5">
             <View className="flex-row flex-wrap items-center justify-between gap-2">
-              <Text className="text-base text-[#62636b]">At tip time · paper</Text>
-              <Text className="text-xl font-semibold text-[#5e6067]">{dollars.format(sizeUsd)}</Text>
+              <Text className="font-inter text-base text-muted">At tip time · paper</Text>
+              <Text className="text-2xl font-mediumface text-muted">{dollars.format(sizeUsd)}</Text>
             </View>
-            <Text className="text-[#62636b]">
+            <Text className="font-inter text-muted">
               Entry at ${entry.open.toLocaleString('en-US', { maximumSignificantDigits: 8 })} per token
               {entry.approximate ? ' · approximate hourly open' : ' · minute open'}
             </Text>
           </View>
-          <View className="gap-3 rounded-2xl border border-[#e4e2dc] bg-white p-5">
-            <Text className="text-base text-[#62636b]">Peak since · paper</Text>
+          <View className="gap-3 rounded-3xl border border-line bg-panel p-5">
+            <Text className="font-inter text-base text-muted">Peak since · paper</Text>
             {peak.isPending ? (
-              <Text className="text-[#62636b]">Loading peak…</Text>
+              <Text className="font-inter text-muted">Loading peak…</Text>
             ) : peak.isError ? (
               <>
-                <Text className="text-[#62636b]">Couldn’t load peak.</Text>
+                <Text className="font-inter text-muted">Couldn’t load peak.</Text>
                 <Button variant="secondary" onPress={() => void peak.refetch()}>
                   Retry peak
                 </Button>
               </>
             ) : close ? (
               <>
-                <Text className="text-xl font-semibold text-[#5e6067]">{dollars.format(close.value)}</Text>
-                <Text className="text-[#62636b]">
+                <Text className="text-2xl font-mediumface text-muted">{dollars.format(close.value)}</Text>
+                <Text className="font-inter text-muted">
                   {timestamp(close.timestamp)} · {peak.data?.timeframe} candle close
                 </Text>
               </>
             ) : (
-              <Text className="text-[#62636b]">No completed candles since the tip.</Text>
+              <Text className="font-inter text-muted">No completed candles since the tip.</Text>
             )}
           </View>
-          <View className="gap-3 rounded-3xl border border-[#e4e2dc] bg-white p-6" accessibilityLiveRegion="polite">
-            <Text className="font-semibold tracking-widest text-[#105d4e]">SELL TODAY</Text>
+          <View className="gap-3 rounded-3xl border border-line bg-panel p-6" accessibilityLiveRegion="polite">
+            <Text className="font-mediumface text-flame">● Sell today</Text>
             {!amount ? (
-              <Text className="text-[#1c1d1f]">
+              <Text className="font-inter text-white">
                 Couldn’t get a quote. This amount cannot be represented in the mint’s raw units.
               </Text>
             ) : quote.isFetching ? (
-              <Text className="text-[#62636b]">Getting a Jupiter quote…</Text>
+              <Text className="font-inter text-muted">Getting a Jupiter quote…</Text>
             ) : quote.isError ? (
-              <Text className="text-[#1c1d1f]">
+              <Text className="font-inter text-white">
                 {noRoute ? 'No sell route found right now.' : "Couldn't get a quote."}
               </Text>
             ) : quote.data ? (
               <>
-                <Text className="text-4xl font-semibold tracking-tight text-[#1c1d1f]">
-                  {formatUsdc(quote.data.outAmount)} USDC
+                <Text className="text-[41px] leading-[46px] font-mediumface tracking-[-2px] text-white">
+                  {formatUsdc(quote.data.outAmount)}{' '}
+                  <Text className="font-inter text-xl tracking-tight text-muted">USDC</Text>
                 </Text>
-                <Text className="text-[#62636b]">Jupiter quote · {new Date(quote.data.quotedAt).toLocaleString()}</Text>
+                <Text className="font-inter text-muted">
+                  Jupiter quote · {new Date(quote.data.quotedAt).toLocaleString()}
+                </Text>
               </>
             ) : (
-              <Text className="text-[#62636b]">Getting a Jupiter quote…</Text>
+              <Text className="font-inter text-muted">Getting a Jupiter quote…</Text>
             )}
-            <Text className="text-[#62636b]">Quote only. A sale may return a different amount.</Text>
+            <Text className="font-inter text-muted">Quote only. A sale may return a different amount.</Text>
             {amount ? (
               <Button variant="secondary" isDisabled={quote.isFetching} onPress={() => void quote.refetch()}>
                 {quote.isError && !noRoute ? 'Retry quote' : 'Refresh quote'}
@@ -166,7 +169,7 @@ export function TipResult({
             ) : null}
           </View>
           <View className="gap-2">
-            <Text className="text-[#1c1d1f]">
+            <Text className="font-inter text-white">
               24h after tip ·{' '}
               {now < target
                 ? 'pending'
@@ -177,14 +180,14 @@ export function TipResult({
                     : percentage.format(after24h)}
               {after24h !== undefined && price24h.data?.approximate ? ' · approximate' : ''}
             </Text>
-            {after24h !== undefined ? <Text className="text-[#62636b]">{timestamp(target)}</Text> : null}
+            {after24h !== undefined ? <Text className="font-inter text-muted">{timestamp(target)}</Text> : null}
             {price24h.isError ? (
               <Button variant="secondary" onPress={() => void price24h.refetch()}>
                 Retry 24h return
               </Button>
             ) : null}
           </View>
-          <Text className="text-[#62636b]">Entry ignores fees and price impact.</Text>
+          <Text className="font-inter text-muted">Entry ignores fees and price impact.</Text>
         </>
       )}
       <CoinGeckoAttribution />

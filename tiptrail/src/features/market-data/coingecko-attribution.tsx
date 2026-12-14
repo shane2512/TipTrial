@@ -4,7 +4,7 @@ export function CoinGeckoAttribution() {
   return (
     <Text
       accessibilityRole="link"
-      className="text-sm text-[#62636b] underline"
+      className="font-inter text-sm text-muted underline"
       onPress={() => void Linking.openURL('https://www.coingecko.com/en/api').catch(() => {})}
     >
       Data powered by CoinGecko API

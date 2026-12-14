@@ -1,6 +1,6 @@
 import { useMobileWallet } from '@wallet-ui/react-native-kit'
 import { setStringAsync } from 'expo-clipboard'
-import { Button } from 'heroui-native/button'
+import { Button } from '@/features/shell/ui/button'
 import { useState } from 'react'
 import { Alert, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -39,14 +39,14 @@ export default function Settings() {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#f7f6f2' }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#101010' }}>
       <ShellUiPage>
         <ShellUiPageHeader title="Settings" />
-        <View className="gap-4 rounded-3xl border border-[#e4e2dc] bg-white p-6">
-          <Text className="text-sm text-[#62636b]">Connected wallet</Text>
+        <View className="gap-4 rounded-3xl border border-line bg-panel p-6">
+          <Text className="font-inter text-sm text-muted">{account ? 'Connected wallet' : 'Wallet'}</Text>
           {account ? (
             <>
-              <Text selectable className="text-base font-semibold text-[#1c1d1f]">
+              <Text selectable className="text-base font-mediumface text-white">
                 {account.address}
               </Text>
               <Button
@@ -70,19 +70,19 @@ export default function Settings() {
             <WalletUiConnectButton connect={connect}>Connect wallet</WalletUiConnectButton>
           )}
         </View>
-        <View className="gap-4 rounded-3xl border border-[#e4e2dc] bg-white p-6">
-          <Button variant="secondary" onPress={confirmDelete}>
+        <View className="gap-4 rounded-3xl border border-line bg-panel p-6">
+          <Button variant="danger" onPress={confirmDelete}>
             Delete all tips
           </Button>
-          <Text className="text-base font-semibold text-[#1c1d1f]">About the calculations</Text>
-          <Text className="leading-6 text-[#62636b]">
+          <Text className="text-base font-mediumface text-white">About the calculations</Text>
+          <Text className="font-inter leading-6 text-muted">
             Paper values use candle prices and ignore fees and price impact. Peak is the highest candle close. The sell
             value is a Jupiter quote, not a guaranteed sale. The saved time comes from your phone.
           </Text>
           <CoinGeckoAttribution />
         </View>
         {notice ? (
-          <Text accessibilityLiveRegion="polite" className="text-[#62636b]">
+          <Text accessibilityLiveRegion="polite" className="font-inter text-muted">
             {notice}
           </Text>
         ) : null}

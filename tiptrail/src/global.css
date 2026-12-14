@@ -4,14 +4,24 @@
 @import 'heroui-native/styles';
 @source '../node_modules/heroui-native/lib';
 
+@theme {
+  --font-inter: Inter;
+  --font-mediumface: InterMedium;
+  --color-ink: #101010;
+  --color-panel: #1d1d1d;
+  --color-line: #373737;
+  --color-muted: #b5b5b5;
+  --color-flame: #ff7958;
+}
+
 @layer theme {
   :root {
     @variant light {
-      --accent: #105d4e;
+      --accent: #e72e00;
       --accent-foreground: #ffffff;
     }
     @variant dark {
-      --accent: #105d4e;
+      --accent: #e72e00;
       --accent-foreground: #ffffff;
     }
   }

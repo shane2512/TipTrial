@@ -9,7 +9,7 @@ export default function History() {
   const [tips] = useTipHistory()
   const router = useRouter()
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#f7f6f2' }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#101010' }}>
       <ShellUiPage>
         <ScreenHeader title="History" onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
         <TipList tips={tips ?? []} />

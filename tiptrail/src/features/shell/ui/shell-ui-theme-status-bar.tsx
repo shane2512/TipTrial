@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar'
 
 export function ShellUiThemeStatusBar() {
-  return <StatusBar style="dark" />
+  return <StatusBar style="light" />
 }

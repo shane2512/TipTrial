@@ -1,6 +1,6 @@
 import { useMobileWallet } from '@wallet-ui/react-native-kit'
 import { useRouter } from 'expo-router'
-import { Button } from 'heroui-native/button'
+import { Button } from '@/features/shell/ui/button'
 import { useRef, useState } from 'react'
 import { Modal, Pressable, Text, View } from 'react-native'
 import { saveTip, useTipHistory, type SavedTip, type TipDraft } from './tip-history'
@@ -45,12 +45,12 @@ export function TipSign({ draft, saved }: { draft: TipDraft; saved?: SavedTip })
     }
   }
 
-  if (saved?.signed) return <Text className="font-semibold text-[#1c1d1f]">Signed ✓</Text>
+  if (saved?.signed) return <Text className="font-mediumface text-white">Signed ✓</Text>
 
   return (
     <View className="gap-2">
       {notice || saved ? (
-        <Text className="text-[#1c1d1f]" accessibilityLiveRegion="polite">
+        <Text className="font-inter text-white" accessibilityLiveRegion="polite">
           {notice || 'Saved unsigned. Sign later.'}
         </Text>
       ) : null}
@@ -65,10 +65,10 @@ export function TipSign({ draft, saved }: { draft: TipDraft; saved?: SavedTip })
             accessibilityLabel="Close signing confirmation"
             onPress={() => setConfirming(false)}
           />
-          <View className="gap-6 rounded-t-3xl bg-[#f7f6f2] px-6 pb-10 pt-8">
-            <View className="self-center rounded-full bg-[#c0c7c3]" style={{ width: 40, height: 4 }} />
-            <Text className="text-center text-xl leading-7 text-[#1c1d1f]">
-              You’re signing a record of this tip. No funds move.
+          <View className="gap-4 rounded-t-3xl bg-panel px-6 pb-10 pt-8">
+            <View className="self-center rounded-full bg-muted" style={{ width: 40, height: 4 }} />
+            <Text className="font-inter text-3xl tracking-tight text-white">
+              You’re signing a record of this tip. <Text className="font-inter text-muted">No funds move.</Text>
             </Text>
             <Button
               onPress={() => {
