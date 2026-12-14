@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { Alert, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
-import { ShellUiPageHeader } from '@/features/shell/ui/shell-ui-page-header'
+import { ScreenHeader } from '@/features/shell/ui/screen-header'
 import { useTipHistory } from '@/features/tips/tip-history'
 import { cancelTipFollowUp } from '@/features/tips/tip-notifications'
 import { TipResult } from '@/features/tips/tip-result'
@@ -41,13 +41,21 @@ export default function TipDetail() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#f7f6f2' }}>
       <ShellUiPage>
-        <Button variant="secondary" onPress={back}>
-          Back
-        </Button>
-        <ShellUiPageHeader title="Tip detail" />
+        <ScreenHeader title="Tip detail" onBack={back} />
         {tip ? (
           <>
-            <View className="gap-2">
+            <TipResult
+              key={tip.id}
+              token={{ ...tip.token, pools: [] }}
+              nickname={tip.nickname}
+              tipTime={new Date(tip.tipTime)}
+              sizeUsd={tip.sizeUsd}
+              saved={tip}
+            />
+            <View className="gap-3 rounded-2xl border border-[#e4e2dc] bg-white p-5">
+              <Text accessibilityRole="header" className="text-base font-semibold text-[#1c1d1f]">
+                Record details
+              </Text>
               <Text className="text-[#62636b]">Saved {new Date(tip.savedAt).toLocaleString()} · device time</Text>
               <Text selectable className="text-[#62636b]">
                 Pool {tip.entry.pool}
@@ -80,14 +88,6 @@ export default function TipDetail() {
                 </Text>
               ) : null}
             </View>
-            <TipResult
-              key={tip.id}
-              token={{ ...tip.token, pools: [] }}
-              nickname={tip.nickname}
-              tipTime={new Date(tip.tipTime)}
-              sizeUsd={tip.sizeUsd}
-              saved={tip}
-            />
             <Button variant="secondary" onPress={confirmDelete}>
               Delete
             </Button>

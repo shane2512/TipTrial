@@ -104,14 +104,18 @@ export function TipResult({
         </Text>
       ) : (
         <>
-          <View className="gap-2 rounded-3xl border border-[#e4e2dc] bg-white p-6">
-            <Text className="text-[#62636b]">At tip time · paper</Text>
-            <Text className="text-2xl font-semibold text-[#5e6067]">{dollars.format(sizeUsd)}</Text>
+          <View className="gap-3 rounded-2xl border border-[#e4e2dc] bg-white p-5">
+            <View className="flex-row flex-wrap items-center justify-between gap-2">
+              <Text className="text-base text-[#62636b]">At tip time · paper</Text>
+              <Text className="text-xl font-semibold text-[#5e6067]">{dollars.format(sizeUsd)}</Text>
+            </View>
             <Text className="text-[#62636b]">
               Entry at ${entry.open.toLocaleString('en-US', { maximumSignificantDigits: 8 })} per token
               {entry.approximate ? ' · approximate hourly open' : ' · minute open'}
             </Text>
-            <Text className="mt-2 text-[#62636b]">Peak since · paper</Text>
+          </View>
+          <View className="gap-3 rounded-2xl border border-[#e4e2dc] bg-white p-5">
+            <Text className="text-base text-[#62636b]">Peak since · paper</Text>
             {peak.isPending ? (
               <Text className="text-[#62636b]">Loading peak…</Text>
             ) : peak.isError ? (
@@ -123,7 +127,7 @@ export function TipResult({
               </>
             ) : close ? (
               <>
-                <Text className="text-2xl font-semibold text-[#5e6067]">{dollars.format(close.value)}</Text>
+                <Text className="text-xl font-semibold text-[#5e6067]">{dollars.format(close.value)}</Text>
                 <Text className="text-[#62636b]">
                   {timestamp(close.timestamp)} · {peak.data?.timeframe} candle close
                 </Text>

@@ -7,7 +7,7 @@ import { useState } from 'react'
 import { ActivityIndicator, Linking, Text, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { getToken, MarketDataError } from '@/features/market-data/market-data'
-import { ShellUiPageHeader } from '@/features/shell/ui/shell-ui-page-header'
+import { ScreenHeader } from '@/features/shell/ui/screen-header'
 import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
 import { extractAddresses } from '@/features/tips/extract-addresses'
 import { TipAddressField } from '@/features/tips/tip-address-field'
@@ -27,13 +27,10 @@ function ConfirmScreen({ addresses }: { addresses: string[] }) {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#f7f6f2' }}>
       <ShellUiPage>
-        <Button
-          variant="secondary"
-          onPress={() => (isResult ? setIsResult(false) : router.canGoBack() ? router.back() : router.replace('/'))}
-        >
-          {isResult ? 'Edit tip' : 'Back'}
-        </Button>
-        <ShellUiPageHeader title={isResult ? 'Tip result' : 'Confirm tip'} />
+        <ScreenHeader
+          title={isResult ? 'Tip result' : 'Confirm tip'}
+          onBack={() => (isResult ? setIsResult(false) : router.canGoBack() ? router.back() : router.replace('/'))}
+        />
         <TipForm addresses={addresses} showResult={isResult} onShowResult={() => setIsResult(true)} />
       </ShellUiPage>
     </SafeAreaView>
@@ -170,7 +167,7 @@ function TipForm({
           value={nickname}
           onChangeText={setNickname}
           placeholder="Nickname"
-          placeholderTextColor="#a3a3a3"
+          placeholderTextColor="#707278"
           maxLength={80}
           className="min-h-14 rounded-2xl border border-[#e4e2dc] bg-white px-4 text-[#1c1d1f]"
         />

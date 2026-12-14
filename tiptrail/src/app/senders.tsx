@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query'
-import { useRouter } from 'expo-router'
 import { Button } from 'heroui-native/button'
 import { ActivityIndicator, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -14,7 +13,6 @@ import { useTipHistory } from '@/features/tips/tip-history'
 const percentage = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 2, signDisplay: 'always' })
 
 export default function Senders() {
-  const router = useRouter()
   const [tips] = useTipHistory()
   const groups = groupSenders(tips ?? [])
   const hasScores = [...groups.values()].some((rows) => rows.length >= minimumTips)
@@ -28,9 +26,6 @@ export default function Senders() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#f7f6f2' }}>
       <ShellUiPage>
-        <Button variant="secondary" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}>
-          Back
-        </Button>
         <ShellUiPageHeader title="Senders" description="On this phone only" />
         {groups.size ? null : <Text className="text-[#62636b]">Save a tip with a sender nickname to see it here.</Text>}
         {hasScores && scores.isFetching ? (

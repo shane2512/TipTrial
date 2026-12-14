@@ -54,7 +54,6 @@ export function TipSign({ draft, saved }: { draft: TipDraft; saved?: SavedTip })
           {notice || 'Saved unsigned. Sign later.'}
         </Text>
       ) : null}
-      <Text className="text-[#62636b]">You’re signing a record of this tip. No funds move.</Text>
       <Button isDisabled={busy} onPress={() => setConfirming(true)}>
         {busy ? 'Waiting for wallet…' : saved ? 'Sign later' : 'Sign record'}
       </Button>
