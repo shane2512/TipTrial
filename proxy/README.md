@@ -17,4 +17,6 @@ The `.env` at the project root holds `COINGECKO_PLAN` (`demo` or `analyst`), `CO
 
 Jupiter receives a quote-only request. The proxy returns an explicit `no_sell_route` only when Jupiter identifies a missing route. Other provider failures remain errors. Successful responses are cached for 60 seconds for tokens, 30 seconds for candles and five seconds for quotes. Cache and request limits are per server process or Vercel function instance.
 
-For hosted use, deploy the `proxy/` directory to Vercel and configure the three server environment variables in the project. Set the app’s `EXPO_PUBLIC_TIPTRAIL_PROXY_URL` to the resulting HTTPS origin.
+## Vercel deployment
+
+Connect the full Git repository, set the Vercel root directory to `proxy` and enable access to source files outside that directory. Set the three server environment variables above in Vercel. The build in [vercel.json](vercel.json) installs the sibling landing project's locked dependencies and copies its Next.js static export into `public`. Vercel serves the website at `/` alongside the API routes above. Use the HTTPS origin as the app's `EXPO_PUBLIC_TIPTRAIL_PROXY_URL`.
