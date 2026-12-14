@@ -25,10 +25,11 @@ Record one continuous take against the silent draft. Times refer to the finished
 | 2:01 | Back in WhatsApp, I can share the signature. It gives Alex a way to check who signed the exact message. |
 | 2:11 | It doesn’t prove when I saved it, or what price I could get. |
 | 2:17 | And I’d still need to check the risks before trusting any token. |
-| 2:23 | One idea for Telegram is to bring a tip straight into TipTrail from a chat link. |
-| 2:30 | Another is a browser page where a friend could verify the signed record without installing the app. |
-| 2:38 | The peak tells you where the price went. The quote tells you what you might get now. |
-| 2:45 | Before you trust the next tip, check the last one. TipTrail. |
-| 2:51–2:58 | Leave the QR codes on screen in silence. |
+| 2:23 | Here's a different tip, Bankpocalypse. What if we can't get the price history? |
+| 2:30 | When price history is unavailable, TipTrail tells you. No invented numbers. No misleading results. |
+| 2:36 | One idea for Telegram is importing a tip straight from a chat link. |
+| 2:41 | Another is letting friends verify a signed record in their browser. |
+| 2:46 | Before you trust the next tip, check the last one. TipTrail. |
+| 2:51-2:58 | Leave the QR codes on screen in silence. |
 
-The full phone recording runs from 0:45 to 2:23 without cuts. The first quote shown is 498.817191 USDC. The narration rounds it for speech. No failed pricing example appears in this recording.
+The original phone recording runs from 0:45 to 2:23 without cuts. The first quote is 498.817191 USDC, rounded for speech. The second recording shows a separate $50 tip with missing historical data. It does not establish whether the token can be sold.

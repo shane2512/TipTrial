@@ -32,10 +32,16 @@ for offset in [0, 300, 600, 900, 1200, 1410, 1710, 1830, 2160, 2400, 2700, 2939]
     error = cv2.absdiff(phone, cv2.resize(original, (402, 890))).mean()
     assert error < 9, (offset, error)
 
+for offset in [15, 150, 235, 300, 374]:
+    phone = read(4290 + offset)[95:985, 759:1161]
+    original = cv2.imread(f"out/missing/{offset}.jpg")
+    error = cv2.absdiff(phone, cv2.resize(original, (402, 890))).mean()
+    assert error < 9, (offset, error)
+
 ok, links, *_ = cv2.QRCodeDetector().detectAndDecodeMulti(read(176 * 30))
 capture.release()
 assert ok and set(links) == {
     "https://github.com/shane2512/TipTrial",
     "https://github.com/shane2512/TipTrial/releases/download/v0.2.0/TipTrail-v0.2.0.apk",
 }, links
-print("Passed format, 12 demo samples and both end-card links", links)
+print("Passed format, 17 demo samples and both end-card links", links)
