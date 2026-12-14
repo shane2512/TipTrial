@@ -18,7 +18,7 @@ python render.py
 python verify.py
 ~~~
 
-Edit index.html for motion or copy. render.py seeks the paused GSAP composition once per frame and pipes the frames to FFmpeg. It overwrites out/final.mp4 with a silent visual master. Save any narrated export under a different filename.
+Edit motion.js for the animated sections and index.html for timing and the two live demonstrations. The live recordings occupy frames 1350 through 4679, inclusive. render.py seeks the paused GSAP composition once per frame and pipes the frames to FFmpeg. It overwrites out/final.mp4 with a silent visual master. Save any narrated export under a different filename.
 
 ## Review and narration
 

@@ -12,8 +12,8 @@ with sync_playwright() as pw:
  def frame(f):
   return base64.b64decode(p.evaluate("async f=>{await draw(f);return c.toDataURL('image/jpeg',.952).split(',')[1]}",f))
  if 'review' in sys.argv:
-  sheet=Image.new('RGB',(1440,270*8))
-  for i,t in enumerate([1,6,12,17,21,26,32,43,52,69,78,89,97,104,110,118,124,135,146,153,159,164,173,177]):
+  sheet=Image.new('RGB',(1440,270*10))
+  for i,t in enumerate([1,2,4,6,8,10,13,16,21,23,26,32,34,37,39,41,44,52,97,110,153,157,159,162,164,168,170,172,175,177]):
    im=Image.open(BytesIO(frame(t*30)));sheet.paste(im.resize((480,270)),(i%3*480,i//3*270))
   sheet.save('out/review.jpg',quality=94)
  else:

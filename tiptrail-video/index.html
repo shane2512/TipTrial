@@ -4,6 +4,7 @@
 <style>@font-face{font-family:Inter;src:url('public/Inter.ttf')}body{background:#101010;margin:0}canvas{width:100%;display:block}</style>
 <div data-composition-id="tiptrail" data-start="0" data-duration="178" data-width="1920" data-height="1080"><canvas class="clip" data-start="0" data-duration="178" data-track-index="0" width="1920" height="1080"></canvas></div>
 <script src="../landing/node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
 <script>
 const c=document.querySelector('canvas'),g=c.getContext('2d',{alpha:false}),white='#fafafa',gray='#b1b1b1',red='#ff4823',black='#101010';
 const img=async path=>{let a=new Image;a.src=path;await a.decode();return a};
@@ -20,9 +21,6 @@ function reveal(s,x,y,size,t,color=white,align='left'){
 const letters=['M0 47H172M86 47V239','M199 37V239','M239 239V47H320C410 47 410 159 320 159H239','M404 47H576M490 47V239','M601 239V47H683C771 47 771 152 683 152H601M682 152L753 234','M777 235L856 47H867L946 235M800 176H923','M979 37V239','M1021 37V229H1214'].map(d=>new Path2D(d));
 function word(x,y,w,t){g.save();g.translate(x,y);g.scale(w/1214,w/1214);g.lineWidth=19;g.strokeStyle=white;letters.forEach((p,i)=>{g.save();g.translate(0,(1-ease((t-i*.052)/.95))*250);g.globalAlpha*=ease((t-i*.052)/.8);g.stroke(p);g.restore()});g.restore()}
 function mark(x,y){g.save();g.translate(x,y);g.scale(1.6,1.6);g.strokeStyle=white;g.lineWidth=5;g.lineCap='round';g.stroke(new Path2D('M3 5H33M8 13H28M18 13V28'));g.restore()}
-function dots(t,x,y,w,h){
- g.save();g.translate(x,y);for(let j=0;j<30;j++){let d=j/30,a=Math.sin(d*6+t*.86),z=(.48+.37*a+.12*Math.cos(j*.8-t*2));for(let k=0;k<20;k++){let active=k/20<z;g.fillStyle=active?(j===15?red:'#eeeeee'):'#303030';g.beginPath();g.arc(j*w/30,h-k*h/20,active?4:2,0,7);g.fill()}}g.restore()
-}
 const beats=[
 [45,'The tip','Alex sends a','token address.','WhatsApp'],
 [54,'The question','What would','it sell for?','A price check cannot establish safety.'],
@@ -50,21 +48,10 @@ async function draw(f){
  }
  mark(112,77);if(i!==8&&i!==9)type('TipTrail',192,119,40);
  rect(108,1003,1704,2,0,'#383838');rect(108,1002,1704*t/178,4,1,red);
- g.save();g.globalAlpha=(i===0||i===8?1:smooth(u/.32))*(i===13||i===8?1:smooth(left/.38));
- if(i===0){type('What is that tip',170,494,144);reveal('really worth?',170,644,144,u+.52,red)}
- else if(i===1||i===2){let hype=i===1;
- type(hype?'The hype':'The problem',165,286,38,red);
- reveal(hype?'“It did 5×.”':'A peak is history.',160,477,hype?178:115,u);
- reveal(hype?'Every group chat has that friend.':'What could $500 sell for now?',165,597,61,u-.48,gray);dots(t,1320,265,470,460)}
- else if(i===3){reveal('Follow a Solana tip from chat to quote.',154,396,65,u);word(150,515,1620,u-.18)}
- else if(i>=4&&i<=6){
- let [logo,name,a,b]=[['gecko','CoinGecko','Find the token.','Read its price history.'],['jupiter','Jupiter','Quote the full position.','See the return in USDC.'],['solana','Solana','Mobile Wallet Adapter','Connect and sign a message.']][i-4];
- type('How it’s built',160,268,38,red);reveal(name,154,467,139,u);reveal(a,160,622,65,u-.2);reveal(b,160,705,62,u-.45,gray);
- let size=(i===6?640:339)*(.94+.06*ease(u));g.save();g.globalCompositeOperation='lighten';g.drawImage(assets[logo],1460-size/2,505-size/2,size,size);g.restore();
- type(i===4?'Data powered by CoinGecko API':i===5?'A quote can differ from an actual sale.':'The tip stays on your phone.',162,893,34,gray)
- }else if(i===7){
- ['Copy a tip.','Confirm the details.','Compare the quote.','Sign the record.'].forEach((line,k)=>{let a=u-k*2.1;reveal('0'+(k+1),194,310+k*165,39,a,red);reveal(line,385,325+k*165,99,a,a<2.1||k===3?white:gray);if(a>0)rect(182,372+k*165,1500*ease(a/1.3),2,0,'#494949')})
- }else if(i===8||i===9){
+ if(i!==8&&i!==9){
+  story(i,t,u,left);sweep(t);return
+ }
+ g.save();g.globalAlpha=i===8?1:smooth(u/.32)*smooth(left/.38);
  const missing=i===9;
  const index=beats.findLastIndex(b=>b[0]<=t),[start,k,a,b,note]=beats[index],v=t-start;
  const screen=missing?await img('out/missing/'+(f-4290)+'.jpg'):await img('out/demo/'+(f-1350)+'.jpg');
@@ -85,13 +72,6 @@ async function draw(f){
  let words=note.split(' '),line='',row=0;for(let w of words){if((line+w).length>24){reveal(line,1300,494+row++*51,39,v-.15,gray);line=''}line+=w+' '}reveal(line,1300,494+row*51,39,v-.22,gray);
  g.restore();type('Live demo   /   1.91×',1803,120,31,gray,'right');for(let m=0;m<beats.length;m++)rect(1300+m*36,720,24,5,2,m<=index?red:'#424242')
  }
- }else if(i===10||i===11){
- type('Future integrations',161,273,40,red);
- reveal(i===10?'From a chat link':'From a signature',157,483,113,u);reveal(i===10?'to a saved tip.':'to a shared record.',157,610,113,u-.18,gray);
- reveal(i===10?'An idea for Telegram import':'An idea for checking a signed message in a browser',162,828,43,u-.66);
- dots(t,1390,330,370,310)
- }else if(i===12){word(150,245,1610,u);reveal('Check the last tip before you trust the next.',160,805,70,u-.28)}
- else {word(147,180,945,3);type('Check the last tip',143,581,83);type('before you trust the next.',143,682,83,gray);type('github.com/shane2512/TipTrial',148,865,43);['repo','apk'].forEach((name,k)=>{let x=1220+k*304;g.drawImage(assets[name],x,400,253,253);type(k?'APK v0.2.0':'GitHub',x+127,718,35,white,'center')})}
  g.restore()
 }
 </script>
