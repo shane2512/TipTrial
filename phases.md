@@ -90,6 +90,8 @@ Built and verified the signed Android release APK for ARM64 and x86-64. Two clea
 - [ ] Keep the proxy running through judging (winners due 22 Dec)
 - [ ] Submit on Superteam Earn and open every link while logged out
 
+On 14 Dec, the README and four emulator screenshots were published. The redesigned APK was published as [v0.2.0](https://github.com/shane2512/TipTrial/releases/tag/v0.2.0). The user confirmed Solflare signing on their phone. The hosted proxy returned BONK metadata during the Phase 8 check. The video and Superteam submission remain pending. Continued proxy availability through judging has not yet been verified.
+
 ### Video outline
 | Time | Show |
 |---|---|
