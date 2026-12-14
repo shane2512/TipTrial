@@ -1,6 +1,7 @@
 {
   "expo": {
     "android": {
+      "versionCode": 2,
       "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#e72e00",
@@ -49,7 +50,7 @@
     "scheme": "tiptrail",
     "slug": "tiptrail",
     "userInterfaceStyle": "dark",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "web": {
       "favicon": "./assets/images/favicon.png",
       "output": "static"
