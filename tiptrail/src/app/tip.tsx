@@ -39,7 +39,7 @@ export default function TipDetail() {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#000' }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#090b0c' }}>
       <ShellUiPage>
         <Button variant="secondary" onPress={back}>
           Back

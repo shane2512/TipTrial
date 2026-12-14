@@ -29,11 +29,11 @@ export function TipAddressField({
         autoCapitalize="none"
         autoCorrect={false}
         autoComplete="off"
-        className="min-h-14 rounded-xl border border-neutral-700 px-4 py-3 text-base text-white"
+        className="min-h-16 rounded-2xl border border-[#303735] bg-[#171c1a] px-5 py-4 text-base text-white"
         onChangeText={setText}
         onSubmitEditing={submit}
         placeholder="Paste a token address"
-        placeholderTextColor="#a3a3a3"
+        placeholderTextColor="#9ca8a1"
         returnKeyType="go"
         value={text}
       />

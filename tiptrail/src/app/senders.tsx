@@ -25,7 +25,7 @@ export default function Senders() {
   })
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#000' }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#090b0c' }}>
       <ShellUiPage>
         <Button variant="secondary" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}>
           Back
@@ -45,7 +45,7 @@ export default function Senders() {
           const returns = median(data?.map((tip) => tip.result) ?? [])
           const quotes = summarizeQuotes(data?.map((tip) => tip.quote) ?? [])
           return (
-            <View key={sender} className="gap-2 rounded-xl border border-neutral-800 bg-neutral-950 p-4">
+            <View key={sender} className="gap-3 rounded-3xl border border-[#29332d] bg-[#151a17] p-6">
               <Text className="text-lg font-semibold text-white">{sender}</Text>
               <Text className="text-neutral-300">
                 {rows.length} {rows.length === 1 ? 'tip' : 'tips'}

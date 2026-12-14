@@ -12,10 +12,10 @@ export function TipList({ tips }: { tips: SavedTip[] }) {
         <Pressable
           key={tip.id}
           accessibilityRole="button"
-          className="gap-1 rounded-xl border border-neutral-800 bg-neutral-950 p-4"
+          className="gap-2 rounded-3xl border border-[#29332d] bg-[#151a17] p-5"
           onPress={() => router.push({ pathname: '/tip', params: { id: tip.id } })}
         >
-          <Text className="font-semibold text-white">
+          <Text className="text-lg font-semibold text-white">
             {tip.token.symbol}
             {tip.nickname ? ` · from ${tip.nickname}` : ''}
           </Text>

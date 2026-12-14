@@ -10,7 +10,7 @@ export default function History() {
   const [tips] = useTipHistory()
   const router = useRouter()
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#000' }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#090b0c' }}>
       <ShellUiPage>
         <Button variant="secondary" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}>
           Back

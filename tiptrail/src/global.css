@@ -3,3 +3,16 @@
 
 @import 'heroui-native/styles';
 @source '../node_modules/heroui-native/lib';
+
+@layer theme {
+  :root {
+    @variant light {
+      --accent: #a5e9b5;
+      --accent-foreground: #112017;
+    }
+    @variant dark {
+      --accent: #a5e9b5;
+      --accent-foreground: #112017;
+    }
+  }
+}

@@ -25,7 +25,7 @@ function ConfirmScreen({ addresses }: { addresses: string[] }) {
   const [isResult, setIsResult] = useState(false)
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#000' }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#090b0c' }}>
       <ShellUiPage>
         <Button
           variant="secondary"
@@ -139,9 +139,9 @@ function TipForm({
 
   return (
     <View className="gap-4">
-      <View className="gap-2">
-        <Text className="text-sm text-neutral-400">Token found</Text>
-        <Text className="text-xl font-semibold text-white">
+      <View className="gap-3 rounded-3xl border border-[#29332d] bg-[#151a17] p-6">
+        <Text className="text-sm font-semibold text-[#9ed2ad]">TOKEN FOUND</Text>
+        <Text className="text-2xl font-semibold text-white">
           {token.data.name} ({token.data.symbol})
         </Text>
         <Text selectable className="text-neutral-300">
@@ -172,7 +172,7 @@ function TipForm({
           placeholder="Nickname"
           placeholderTextColor="#a3a3a3"
           maxLength={80}
-          className="min-h-14 rounded-xl border border-neutral-700 px-4 text-white"
+          className="min-h-14 rounded-2xl border border-[#303735] bg-[#171c1a] px-4 text-white"
         />
         <Text className="text-white">Received {tipTime.toLocaleString()}</Text>
         <View className="flex-row flex-wrap gap-2">

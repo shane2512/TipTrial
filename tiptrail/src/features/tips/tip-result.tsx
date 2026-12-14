@@ -104,16 +104,16 @@ export function TipResult({
         </Text>
       ) : (
         <>
-          <View className="gap-2 rounded-2xl border border-neutral-800 bg-neutral-950 p-4">
+          <View className="gap-2 rounded-3xl border border-[#292f2c] bg-[#151a17] p-6">
             <Text className="text-neutral-300">At tip time · paper</Text>
             <Text className="text-2xl font-semibold text-neutral-200">{dollars.format(sizeUsd)}</Text>
-            <Text className="text-neutral-400">
+            <Text className="text-neutral-300">
               Entry at ${entry.open.toLocaleString('en-US', { maximumSignificantDigits: 8 })} per token
               {entry.approximate ? ' · approximate hourly open' : ' · minute open'}
             </Text>
             <Text className="mt-2 text-neutral-300">Peak since · paper</Text>
             {peak.isPending ? (
-              <Text className="text-neutral-400">Loading peak…</Text>
+              <Text className="text-neutral-300">Loading peak…</Text>
             ) : peak.isError ? (
               <>
                 <Text className="text-neutral-300">Couldn’t load peak.</Text>
@@ -124,15 +124,15 @@ export function TipResult({
             ) : close ? (
               <>
                 <Text className="text-2xl font-semibold text-neutral-200">{dollars.format(close.value)}</Text>
-                <Text className="text-neutral-400">
+                <Text className="text-neutral-300">
                   {timestamp(close.timestamp)} · {peak.data?.timeframe} candle close
                 </Text>
               </>
             ) : (
-              <Text className="text-neutral-400">No completed candles since the tip.</Text>
+              <Text className="text-neutral-300">No completed candles since the tip.</Text>
             )}
           </View>
-          <View className="gap-3 rounded-2xl border border-neutral-700 p-4" accessibilityLiveRegion="polite">
+          <View className="gap-3 rounded-3xl border border-[#3c5b4a] bg-[#1a2920] p-6" accessibilityLiveRegion="polite">
             <Text className="font-semibold text-white">Sell today</Text>
             {!amount ? (
               <Text className="text-white">
@@ -144,7 +144,9 @@ export function TipResult({
               <Text className="text-white">{noRoute ? 'No sell route found right now.' : "Couldn't get a quote."}</Text>
             ) : quote.data ? (
               <>
-                <Text className="text-4xl font-semibold text-white">{formatUsdc(quote.data.outAmount)} USDC</Text>
+                <Text className="text-4xl font-semibold tracking-tight text-white">
+                  {formatUsdc(quote.data.outAmount)} USDC
+                </Text>
                 <Text className="text-neutral-300">
                   Jupiter quote · {new Date(quote.data.quotedAt).toLocaleString()}
                 </Text>
@@ -152,7 +154,7 @@ export function TipResult({
             ) : (
               <Text className="text-neutral-300">Getting a Jupiter quote…</Text>
             )}
-            <Text className="text-neutral-400">Quote only. A sale may return a different amount.</Text>
+            <Text className="text-neutral-300">Quote only. A sale may return a different amount.</Text>
             {amount ? (
               <Button variant="secondary" isDisabled={quote.isFetching} onPress={() => void quote.refetch()}>
                 {quote.isError && !noRoute ? 'Retry quote' : 'Refresh quote'}
@@ -171,14 +173,14 @@ export function TipResult({
                     : percentage.format(after24h)}
               {after24h !== undefined && price24h.data?.approximate ? ' · approximate' : ''}
             </Text>
-            {after24h !== undefined ? <Text className="text-neutral-400">{timestamp(target)}</Text> : null}
+            {after24h !== undefined ? <Text className="text-neutral-300">{timestamp(target)}</Text> : null}
             {price24h.isError ? (
               <Button variant="secondary" onPress={() => void price24h.refetch()}>
                 Retry 24h return
               </Button>
             ) : null}
           </View>
-          <Text className="text-neutral-400">Entry ignores fees and price impact.</Text>
+          <Text className="text-neutral-300">Entry ignores fees and price impact.</Text>
         </>
       )}
       <CoinGeckoAttribution />
