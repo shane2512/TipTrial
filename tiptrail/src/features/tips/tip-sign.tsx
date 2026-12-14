@@ -1,14 +1,15 @@
-import { useMobileWallet } from '@wallet-ui/react-native-kit'
+import { MobileWalletProviderContext, useAuthorization, transact } from '@wallet-ui/react-native-kit'
 import { useRouter } from 'expo-router'
+import { SlideConfirm } from '@/features/shell/ui/slide-confirm'
 import { Button } from '@/features/shell/ui/button'
-import { useRef, useState } from 'react'
+import { useContext, useRef, useState } from 'react'
 import { Modal, Pressable, Text, View } from 'react-native'
 import { saveTip, useTipHistory, type SavedTip, type TipDraft } from './tip-history'
 import { scheduleTipFollowUp } from './tip-notifications'
 import { verifiedSignature } from './tip-record'
 
 export function TipSign({ draft, saved }: { draft: TipDraft; saved?: SavedTip }) {
-  const { account, connect, signMessages } = useMobileWallet()
+  const { authorizeSession } = useAuthorization(useContext(MobileWalletProviderContext))
   const router = useRouter()
   const [, setHistory] = useTipHistory()
   const inFlight = useRef(false)
@@ -23,19 +24,29 @@ export function TipSign({ draft, saved }: { draft: TipDraft; saved?: SavedTip })
     setNotice('')
     try {
       const record = saved ?? saveTip(draft, setHistory)
+      const message = new TextEncoder().encode(record.message)
+      let failedVerification = false
       try {
-        const signer = account ?? (await connect())
-        const message = new TextEncoder().encode(record.message)
-        const signature = await verifiedSignature(signer.address, message, await signMessages(message))
+        const { signer, payload } = await transact(async (wallet) => {
+          const signer = await authorizeSession(wallet)
+          const [payload] = await wallet.signMessages({ addresses: [signer.addressBase64], payloads: [message] })
+          return { signer, payload }
+        })
+        failedVerification = true
+        const signature = await verifiedSignature(signer.address, message, payload)
+        failedVerification = false
         setHistory((rows) =>
           rows?.map((row) => (row.id === record.id ? { ...row, signed: { wallet: signer.address, signature } } : row)),
         )
       } catch {
-        setNotice('Saved unsigned. Sign later.')
+        setNotice(failedVerification ? 'Couldn’t verify the signature. Saved unsigned.' : 'Saved unsigned. Sign later.')
       }
       if (!saved) {
         await scheduleTipFollowUp(record.id, record.tipTime).catch(() => {})
-        router.replace({ pathname: '/tip', params: { id: record.id } })
+        router.replace({
+          pathname: '/tip',
+          params: { id: record.id, verification: failedVerification ? 'failed' : undefined },
+        })
       }
     } catch {
       setNotice('Couldn’t save this tip on this device. Try again.')
@@ -45,17 +56,22 @@ export function TipSign({ draft, saved }: { draft: TipDraft; saved?: SavedTip })
     }
   }
 
-  if (saved?.signed) return <Text className="font-mediumface text-white">Signed ✓</Text>
+  if (saved?.signed)
+    return (
+      <Text accessibilityLiveRegion="polite" className="font-mediumface text-base text-white">
+        Signed ✓
+      </Text>
+    )
 
   return (
     <View className="gap-2">
-      {notice || saved ? (
+      {notice ? (
         <Text className="font-inter text-white" accessibilityLiveRegion="polite">
-          {notice || 'Saved unsigned. Sign later.'}
+          {notice}
         </Text>
       ) : null}
       <Button isDisabled={busy} onPress={() => setConfirming(true)}>
-        {busy ? 'Waiting for wallet…' : saved ? 'Sign later' : 'Sign record'}
+        {busy ? 'Waiting for wallet…' : saved ? 'Sign now' : 'Sign record'}
       </Button>
       <Modal visible={confirming} transparent animationType="slide" onRequestClose={() => setConfirming(false)}>
         <View className="flex-1 justify-end bg-black/50">
@@ -70,14 +86,12 @@ export function TipSign({ draft, saved }: { draft: TipDraft; saved?: SavedTip })
             <Text className="font-inter text-3xl tracking-tight text-white">
               You’re signing a record of this tip. <Text className="font-inter text-muted">No funds move.</Text>
             </Text>
-            <Button
-              onPress={() => {
+            <SlideConfirm
+              onConfirm={() => {
                 setConfirming(false)
                 void sign()
               }}
-            >
-              Continue to wallet
-            </Button>
+            />
             <Button variant="secondary" onPress={() => setConfirming(false)}>
               Cancel
             </Button>

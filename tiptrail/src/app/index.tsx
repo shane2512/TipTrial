@@ -13,10 +13,12 @@ import { useTipHistory } from '@/features/tips/tip-history'
 import { TipList } from '@/features/tips/tip-list'
 import { WalletUiConnectButton } from '@/features/wallet/ui/wallet-ui-connect-button'
 
+let skippedWelcome = false
+
 export default function Welcome() {
   const { account, connect } = useMobileWallet()
   const [tips] = useTipHistory()
-  const [showWelcome, setShowWelcome] = useState(!account && !tips?.length)
+  const [showWelcome, setShowWelcome] = useState(!skippedWelcome && !account && !tips?.length)
   const router = useRouter()
 
   return (
@@ -44,7 +46,13 @@ export default function Welcome() {
           <Arc />
           <View className="gap-3">
             <WalletUiConnectButton connect={connect}>Connect wallet</WalletUiConnectButton>
-            <Button variant="secondary" onPress={() => setShowWelcome(false)}>
+            <Button
+              variant="secondary"
+              onPress={() => {
+                skippedWelcome = true
+                setShowWelcome(false)
+              }}
+            >
               Try without connecting
             </Button>
           </View>

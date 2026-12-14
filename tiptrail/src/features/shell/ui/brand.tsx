@@ -28,13 +28,16 @@ export function Wordmark() {
 export function Arc() {
   const reduce = useReducedMotion()
   return (
-    <Image
-      accessible={false}
-      style={{ width: '100%', aspectRatio: 640 / 394 }}
-      source={
-        reduce ? require('../../../../assets/images/arc-still.png') : require('../../../../assets/images/arc.gif')
-      }
-    />
+    <View style={{ width: '100%', aspectRatio: 640 / 394 }}>
+      <Image
+        accessible={false}
+        style={{ width: '100%', height: '100%' }}
+        resizeMode="contain"
+        source={
+          reduce ? require('../../../../assets/images/arc-still.png') : require('../../../../assets/images/arc.gif')
+        }
+      />
+    </View>
   )
 }
 

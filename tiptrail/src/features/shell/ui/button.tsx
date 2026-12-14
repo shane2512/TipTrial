@@ -1,5 +1,4 @@
-import Ionicons from '@expo/vector-icons/Ionicons'
-import { Pressable, Text, View, type PressableProps } from 'react-native'
+import { Pressable, Text, type PressableProps } from 'react-native'
 
 type Props = Omit<PressableProps, 'children'> & { children: React.ReactNode } & {
   variant?: 'primary' | 'secondary' | 'danger'
@@ -19,11 +18,11 @@ export function Button({ children, variant = 'primary', isDisabled, accessibilit
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: 12,
+
         minHeight: choice ? 48 : 54,
         borderRadius: 32,
         paddingVertical: 4,
-        paddingLeft: choice ? 14 : 4,
+        paddingLeft: choice ? 14 : 20,
         paddingRight: choice ? 14 : 20,
         flexGrow: choice ? 1 : 0,
         borderWidth: 1,
@@ -32,18 +31,9 @@ export function Button({ children, variant = 'primary', isDisabled, accessibilit
         opacity: isDisabled ? 0.48 : pressed ? 0.72 : 1,
       })}
     >
-      {!choice && (
-        <View className="h-11 w-11 items-center justify-center rounded-full bg-white">
-          <Ionicons
-            name={variant === 'danger' ? 'trash-outline' : 'arrow-forward'}
-            size={22}
-            color={variant === 'secondary' ? '#151515' : '#dc2c00'}
-          />
-        </View>
-      )}
       <Text
         style={{
-          flex: choice ? undefined : 1,
+          textAlign: 'center',
           flexShrink: 1,
           fontFamily: 'InterMedium',
           fontSize: 16,

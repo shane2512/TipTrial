@@ -85,6 +85,11 @@ export function TipResult({
           {nickname ? ` · tip from ${nickname}` : ''}
         </Text>
         <Text className="font-inter text-muted">{timestamp(tip)}</Text>
+        {saved ? (
+          <Text accessibilityLiveRegion="polite" className="font-mediumface text-base text-flame">
+            {saved.signed ? 'Signed ✓' : 'Saved unsigned'}
+          </Text>
+        ) : null}
       </View>
       {!saved && entryQuery.isPending ? (
         <View className="gap-2" accessibilityLiveRegion="polite">

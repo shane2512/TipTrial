@@ -11,7 +11,7 @@ import { cancelTipFollowUp } from '@/features/tips/tip-notifications'
 import { TipResult } from '@/features/tips/tip-result'
 
 export default function TipDetail() {
-  const { id } = useLocalSearchParams<{ id?: string }>()
+  const { id, verification } = useLocalSearchParams<{ id?: string; verification?: string }>()
   const [tips, setTips] = useTipHistory()
   const tip = tips?.find((item) => item.id === id)
   const router = useRouter()
@@ -44,6 +44,9 @@ export default function TipDetail() {
         <ScreenHeader title="Tip detail" onBack={back} />
         {tip ? (
           <>
+            {verification === 'failed' && !tip.signed ? (
+              <Text className="font-inter text-flame">Couldn’t verify the wallet signature. Try signing again.</Text>
+            ) : null}
             <TipResult
               key={tip.id}
               token={{ ...tip.token, pools: [] }}

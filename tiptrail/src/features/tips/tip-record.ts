@@ -20,10 +20,12 @@ export function recordMessage(fields: {
 }
 
 export async function verifiedSignature(signer: string, message: Uint8Array, signed: Uint8Array) {
-  if (signed.length !== message.length + 64 || !message.every((byte, index) => byte === signed[index])) {
+  // Some wallets return a detached signature. Always verify the original record bytes.
+  const detached = signed.length === 64
+  if (!detached && (signed.length !== message.length + 64 || !message.every((byte, index) => byte === signed[index]))) {
     throw new Error('Wallet returned a different message or an invalid payload.')
   }
-  const signature = signed.slice(message.length) as SignatureBytes
+  const signature = signed.slice(-64) as SignatureBytes
   const publicKey = await getPublicKeyFromAddress(address(signer))
   if (!(await verifySignature(publicKey, signature, message)))
     throw new Error('Wallet signature could not be verified.')
