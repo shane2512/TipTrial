@@ -1,5 +1,7 @@
 {
   "framework": null,
+  "buildCommand": "npm --prefix ../landing ci && npm --prefix ../landing run build && cp -R ../landing/out public",
+  "outputDirectory": "public",
   "rewrites": [
     { "source": "/token/:mint", "destination": "/api/proxy?__route=/token/:mint" },
     { "source": "/ohlcv/:pool", "destination": "/api/proxy?__route=/ohlcv/:pool" },
