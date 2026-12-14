@@ -31,7 +31,9 @@ export function Arc() {
     <Image
       accessible={false}
       style={{ width: '100%', aspectRatio: 640 / 394 }}
-      source={reduce ? require('../../../../assets/images/arc.png') : require('../../../../assets/images/arc.gif')}
+      source={
+        reduce ? require('../../../../assets/images/arc-still.png') : require('../../../../assets/images/arc.gif')
+      }
     />
   )
 }
