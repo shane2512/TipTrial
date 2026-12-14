@@ -1,7 +1,7 @@
-import Motion from "./motion";
+﻿import Motion from "./motion";
 
 const repo = "https://github.com/shane2512/TipTrial";
-const apk = repo + "/releases/download/v0.1.0/TipTrail-v0.1.0.apk";
+const apk = repo + "/releases/download/v0.2.0/TipTrail-v0.2.0.apk";
 const features = [
   ["Entry price", "See what your tip was worth on paper."],
   ["Paper peak", "Find the highest candle close since the tip."],
@@ -138,7 +138,7 @@ export default function Page() {
             <br />
             from the group chat.
             <br />
-            <span>What’s it worth now?</span>
+            <span>Whatâ€™s it worth now?</span>
           </p>
           <div className="offer">
             Available on
@@ -147,7 +147,7 @@ export default function Page() {
             </div>
             <div className="actions">
               <a className="cta" href={apk}>
-                Download<small>TipTrail — v0.1.0</small>
+                Download<small>TipTrail â€” v0.2.0</small>
               </a>
               <a className="cta" href="#process">
                 How it works
@@ -160,11 +160,11 @@ export default function Page() {
       <section id="features">
         <article>
           <div className="coins" aria-hidden="true">
-            <b>↗</b>
-            <b>↘</b>
+            <b>â†—</b>
+            <b>â†˜</b>
           </div>
           <h2>
-            They said it went 5×.
+            They said it went 5Ã—.
             <br />
             <span>Could you sell at that price?</span>
           </h2>
@@ -217,7 +217,7 @@ export default function Page() {
           </div>
           {steps.map(([title, desc], i) => (
             <div className="scene" key={title}>
-              <small>• &nbsp; Step 0{i + 1}</small>
+              <small>â€¢ &nbsp; Step 0{i + 1}</small>
               <h2>{title}</h2>
               <p>{desc}</p>
             </div>
@@ -225,7 +225,7 @@ export default function Page() {
           <div className="scene">
             <h2>
               One tip is a story.{" "}
-              <span>Track the next few and see each sender’s </span>
+              <span>Track the next few and see each senderâ€™s </span>
               <em>record.</em>
             </h2>
           </div>
@@ -249,14 +249,15 @@ export default function Page() {
           <div className="panel forest">The paper peak.</div>
           <div className="panel screen">
             <img src="/result.png" alt="Example BONK result, December 2026" />
-            <small>Historical example · Data powered by CoinGecko</small>
+            <small>Historical example Â· Data powered by CoinGecko</small>
           </div>
           <div className="panel pink">The sell quote.</div>
           <a className="panel end" id="download" href={apk}>
-            <strong>↓</strong>Download TipTrail<span>Android APK · v0.1.0</span>
+            <strong>â†“</strong>Download TipTrail<span>Android APK Â· v0.2.0</span>
           </a>
         </div>
       </section>
     </main>
   );
 }
+
