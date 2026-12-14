@@ -3,7 +3,8 @@ import { useRouter } from 'expo-router'
 import { SlideConfirm } from '@/features/shell/ui/slide-confirm'
 import { Button } from '@/features/shell/ui/button'
 import { useContext, useRef, useState } from 'react'
-import { Modal, Pressable, Text, View } from 'react-native'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { Modal, Pressable, ScrollView, Text, View } from 'react-native'
 import { saveTip, useTipHistory, type SavedTip, type TipDraft } from './tip-history'
 import { scheduleTipFollowUp } from './tip-notifications'
 import { verifiedSignature } from './tip-record'
@@ -11,6 +12,7 @@ import { verifiedSignature } from './tip-record'
 export function TipSign({ draft, saved }: { draft: TipDraft; saved?: SavedTip }) {
   const { authorizeSession } = useAuthorization(useContext(MobileWalletProviderContext))
   const router = useRouter()
+  const insets = useSafeAreaInsets()
   const [, setHistory] = useTipHistory()
   const inFlight = useRef(false)
   const [busy, setBusy] = useState(false)
@@ -81,8 +83,16 @@ export function TipSign({ draft, saved }: { draft: TipDraft; saved?: SavedTip })
             accessibilityLabel="Close signing confirmation"
             onPress={() => setConfirming(false)}
           />
-          <View className="gap-4 rounded-t-3xl bg-panel px-6 pb-10 pt-8">
-            <View className="self-center rounded-full bg-muted" style={{ width: 40, height: 4 }} />
+          <ScrollView
+            style={{ flexGrow: 0, maxHeight: '90%' }}
+            className="rounded-t-3xl bg-panel"
+            contentContainerStyle={{
+              gap: 16,
+              paddingHorizontal: 24,
+              paddingTop: 24,
+              paddingBottom: insets.bottom + 18,
+            }}
+          >
             <Text className="font-inter text-3xl tracking-tight text-white">
               You’re signing a record of this tip. <Text className="font-inter text-muted">No funds move.</Text>
             </Text>
@@ -95,7 +105,7 @@ export function TipSign({ draft, saved }: { draft: TipDraft; saved?: SavedTip })
             <Button variant="secondary" onPress={() => setConfirming(false)}>
               Cancel
             </Button>
-          </View>
+          </ScrollView>
         </View>
       </Modal>
     </View>

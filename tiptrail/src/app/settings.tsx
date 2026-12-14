@@ -71,9 +71,6 @@ export default function Settings() {
           )}
         </View>
         <View className="gap-4 rounded-3xl border border-line bg-panel p-6">
-          <Button variant="danger" onPress={confirmDelete}>
-            Delete all tips
-          </Button>
           <Text className="text-base font-mediumface text-white">About the calculations</Text>
           <Text className="font-inter leading-6 text-muted">
             Paper values use candle prices and ignore fees and price impact. Peak is the highest candle close. The sell
@@ -81,6 +78,9 @@ export default function Settings() {
           </Text>
           <CoinGeckoAttribution />
         </View>
+        <Button variant="danger" onPress={confirmDelete}>
+          Delete all tips
+        </Button>
         {notice ? (
           <Text accessibilityLiveRegion="polite" className="font-inter text-muted">
             {notice}

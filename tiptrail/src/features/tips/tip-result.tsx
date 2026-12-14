@@ -109,40 +109,8 @@ export function TipResult({
         </Text>
       ) : (
         <>
-          <View className="gap-3 rounded-3xl border border-line bg-panel p-5">
-            <View className="flex-row flex-wrap items-center justify-between gap-2">
-              <Text className="font-inter text-base text-muted">At tip time · paper</Text>
-              <Text className="text-2xl font-mediumface text-muted">{dollars.format(sizeUsd)}</Text>
-            </View>
-            <Text className="font-inter text-muted">
-              Entry at ${entry.open.toLocaleString('en-US', { maximumSignificantDigits: 8 })} per token
-              {entry.approximate ? ' · approximate hourly open' : ' · minute open'}
-            </Text>
-          </View>
-          <View className="gap-3 rounded-3xl border border-line bg-panel p-5">
-            <Text className="font-inter text-base text-muted">Peak since · paper</Text>
-            {peak.isPending ? (
-              <Text className="font-inter text-muted">Loading peak…</Text>
-            ) : peak.isError ? (
-              <>
-                <Text className="font-inter text-muted">Couldn’t load peak.</Text>
-                <Button variant="secondary" onPress={() => void peak.refetch()}>
-                  Retry peak
-                </Button>
-              </>
-            ) : close ? (
-              <>
-                <Text className="text-2xl font-mediumface text-muted">{dollars.format(close.value)}</Text>
-                <Text className="font-inter text-muted">
-                  {timestamp(close.timestamp)} · {peak.data?.timeframe} candle close
-                </Text>
-              </>
-            ) : (
-              <Text className="font-inter text-muted">No completed candles since the tip.</Text>
-            )}
-          </View>
-          <View className="gap-3 rounded-3xl border border-line bg-panel p-6" accessibilityLiveRegion="polite">
-            <Text className="font-mediumface text-flame">● Sell today</Text>
+          <View className="gap-2 rounded-3xl bg-panel p-5" accessibilityLiveRegion="polite">
+            <Text className="font-mediumface text-flame">Sell today</Text>
             {!amount ? (
               <Text className="font-inter text-white">
                 Couldn’t get a quote. This amount cannot be represented in the mint’s raw units.
@@ -155,7 +123,7 @@ export function TipResult({
               </Text>
             ) : quote.data ? (
               <>
-                <Text className="text-[41px] leading-[46px] font-mediumface tracking-[-2px] text-white">
+                <Text className="text-[41px] leading-[46px] font-mediumface tracking-[-1.6px] text-white">
                   {formatUsdc(quote.data.outAmount)}{' '}
                   <Text className="font-inter text-xl tracking-tight text-muted">USDC</Text>
                 </Text>
@@ -166,14 +134,50 @@ export function TipResult({
             ) : (
               <Text className="font-inter text-muted">Getting a Jupiter quote…</Text>
             )}
-            <Text className="font-inter text-muted">Quote only. A sale may return a different amount.</Text>
+            <Text className="font-inter text-muted">A sale may return a different amount.</Text>
             {amount ? (
               <Button variant="secondary" isDisabled={quote.isFetching} onPress={() => void quote.refetch()}>
                 {quote.isError && !noRoute ? 'Retry quote' : 'Refresh quote'}
               </Button>
             ) : null}
           </View>
-          <View className="gap-2">
+          <View className="gap-2 py-2">
+            <View className="flex-row flex-wrap items-center justify-between gap-2">
+              <Text className="font-inter text-base text-muted">At tip time · paper</Text>
+              <Text className="text-2xl font-mediumface text-muted">{dollars.format(sizeUsd)}</Text>
+            </View>
+            <Text className="font-inter text-muted">
+              Entry at ${entry.open.toLocaleString('en-US', { maximumSignificantDigits: 8 })} per token
+              {entry.approximate ? ' · approximate hourly open' : ' · minute open'}
+            </Text>
+          </View>
+          <View className="gap-2 border-t border-line py-2">
+            <View className="flex-row flex-wrap items-center justify-between gap-2">
+              <Text className="font-inter text-base text-muted">Peak since · paper</Text>
+              {!peak.isPending && !peak.isError && close ? (
+                <Text className="text-2xl font-mediumface text-muted">{dollars.format(close.value)}</Text>
+              ) : null}
+            </View>
+            {peak.isPending ? (
+              <Text className="font-inter text-muted">Loading peak…</Text>
+            ) : peak.isError ? (
+              <>
+                <Text className="font-inter text-muted">Couldn’t load peak.</Text>
+                <Button variant="secondary" onPress={() => void peak.refetch()}>
+                  Retry peak
+                </Button>
+              </>
+            ) : close ? (
+              <>
+                <Text className="font-inter text-muted">
+                  {timestamp(close.timestamp)} · {peak.data?.timeframe} candle close
+                </Text>
+              </>
+            ) : (
+              <Text className="font-inter text-muted">No completed candles since the tip.</Text>
+            )}
+          </View>
+          <View className="gap-2 border-t border-line pt-3">
             <Text className="font-inter text-white">
               24h after tip ·{' '}
               {now < target

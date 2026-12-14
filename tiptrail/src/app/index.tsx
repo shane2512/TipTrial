@@ -63,24 +63,20 @@ export default function Welcome() {
       ) : (
         <>
           <ShellUiPage>
-            <View className="flex-row items-center justify-between gap-3">
-              <Mark />
-              <Pressable
-                accessibilityLabel="History"
-                accessibilityRole="button"
-                onPress={() => router.push('/history')}
-                className="h-12 w-12 items-center justify-center rounded-full border border-line bg-panel"
-              >
-                <Ionicons name="time-outline" size={23} color="white" />
-              </Pressable>
-            </View>
             <Wordmark />
             <TipAddressField
               onFound={(mints) => router.push({ pathname: '/confirm', params: { mints: mints.join(',') } })}
             />
-            <View className="flex-row items-center justify-between">
+            <View className="flex-row flex-wrap items-center justify-between">
               <Text className="text-xl font-mediumface text-white">Recent tips</Text>
-              <Text className="font-inter text-muted">{tips?.length ?? 0} tracked</Text>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.push('/history')}
+                className="min-h-12 flex-row items-center gap-2 px-2"
+              >
+                <Text className="font-inter text-base text-white">History ({tips?.length ?? 0})</Text>
+                <Ionicons name="arrow-forward" size={18} color="white" />
+              </Pressable>
             </View>
             <TipList tips={tips?.slice(0, 3) ?? []} />
           </ShellUiPage>

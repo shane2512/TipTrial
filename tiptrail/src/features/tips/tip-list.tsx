@@ -23,9 +23,7 @@ export function TipList({ tips }: { tips: SavedTip[] }) {
             <View className="flex-1 gap-1">
               <View className="flex-row flex-wrap items-center gap-2">
                 <Text className="text-lg font-mediumface text-white">{tip.token.symbol}</Text>
-                <Text className="font-inter rounded-full bg-ink px-2 py-1 text-xs text-flame">
-                  {tip.signed ? 'Signed ✓' : 'Unsigned'}
-                </Text>
+                <Text className="font-inter text-sm text-muted">{tip.signed ? 'Signed ✓' : 'Unsigned'}</Text>
               </View>
               <Text className="font-inter text-muted">
                 {tip.nickname ? `From ${tip.nickname} · ` : ''}
